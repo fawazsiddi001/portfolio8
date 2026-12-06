@@ -1,0 +1,3420 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fawaz Siddiqui | Future Innovator & Developer Portfolio</title>
+
+  <!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            charcoal: '#101014',
+            slateDark: '#18181D',
+            electric: '#00D2FF',
+            cobalt: '#3B82F6',
+            violetGlow: '#8B5CF6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+            'spin-slow': 'spin 18s linear infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45' },
+              '50%': { opacity: '0.9' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Libraries: Three.js, GSAP + ScrollTrigger, Lucide Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #050505;
+      --bg-charcoal: #101014;
+      --bg-surface: #18181D;
+      --accent-blue: #00D2FF;
+      --accent-violet: #8B5CF6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: #050505;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00D2FF, #8B5CF6);
+      border-radius: 9999px;
+    }
+
+    /* Subtle Scanline + Noise Overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.032;
+      background-image: radial-gradient(#ffffff 0.65px, transparent 0.65px);
+      background-size: 18px 18px;
+    }
+
+    .scanline-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 39;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.22) 50%
+      );
+      background-size: 100% 4px;
+      opacity: 0.35;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-panel {
+      background: rgba(16, 16, 20, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .glass-card-hover:hover {
+      border-color: rgba(0, 210, 255, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 210, 255, 0.12), 0 0 30px rgba(139, 92, 246, 0.12);
+    }
+
+    /* Glowing Section Divider */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(0, 210, 255, 0.45) 35%, rgba(139, 92, 246, 0.5) 65%, transparent 100%);
+    }
+
+    /* Custom Cursor (Desktop Pointer Only) */
+    @media (hover: hover) and (pointer: fine) {
+      body.custom-cursor-active,
+      body.custom-cursor-active a,
+      body.custom-cursor-active button {
+        cursor: none !important;
+      }
+    }
+
+    #cursor-dot {
+      position: fixed;
+      top: -100px;
+      left: -100px;
+      width: 7px;
+      height: 7px;
+      background: #00D2FF;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 12px #00D2FF, 0 0 24px #3B82F6;
+      transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      top: -100px;
+      left: -100px;
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid rgba(0, 210, 255, 0.55);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  background-color 0.28s ease;
+    }
+
+    #cursor-ring.cursor-expanded {
+      width: 64px;
+      height: 64px;
+      border-color: rgba(139, 92, 246, 0.85);
+      background: rgba(0, 210, 255, 0.08);
+    }
+
+    .cursor-particle {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9997;
+      background: radial-gradient(circle, #00D2FF 0%, rgba(139, 92, 246, 0) 75%);
+    }
+
+    /* Active Navigation Pill */
+    .nav-link.active {
+      color: #ffffff;
+    }
+    .nav-link.active .nav-underline {
+      width: 100%;
+      opacity: 1;
+    }
+
+    /* Blinking Caret */
+    .typing-caret::after {
+      content: '▋';
+      color: #00D2FF;
+      margin-left: 3px;
+      animation: caretBlink 0.9s infinite;
+    }
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Scroll-Scrubbed Solar System Cosmic Backdrop */
+    #cosmic-video-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      overflow: hidden;
+      perspective: 1200px;
+      will-change: opacity;
+    }
+
+    #solar-video-tilt-wrapper {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    #solar-scroll-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: screen;
+      filter: contrast(1.12) saturate(1.18) brightness(0.95);
+      will-change: transform, filter;
+    }
+
+    #solar-fallback-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cosmic-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(5, 5, 5, 0.04) 36%, rgba(5, 5, 5, 0.56) 78%, rgba(5, 5, 5, 0.92) 98%),
+        linear-gradient(180deg, rgba(5, 5, 5, 0.85) 0%, rgba(5, 5, 5, 0.08) 16%, rgba(5, 5, 5, 0.08) 84%, rgba(5, 5, 5, 0.9) 100%);
+    }
+
+    .cosmic-neon-rim {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 110px rgba(0, 210, 255, 0.08), inset 0 0 160px rgba(139, 92, 246, 0.07);
+    }
+
+    /* Translucent Section Layering so Fixed Cosmic Background Shines Through */
+    .cosmic-section-veil {
+      background: linear-gradient(180deg, rgba(5, 5, 8, 0.42) 0%, rgba(10, 10, 16, 0.54) 50%, rgba(5, 5, 8, 0.46) 100%);
+    }
+
+    .cosmic-section-veil-alt {
+      background: linear-gradient(180deg, rgba(12, 12, 18, 0.56) 0%, rgba(16, 16, 24, 0.64) 50%, rgba(10, 10, 16, 0.56) 100%);
+    }
+
+    /* Reduced Motion Safety */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white selection:bg-electric/30 selection:text-white">
+
+  <!-- Custom Futuristic Cursor Elements (Desktop Pointer) -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Ambient Texture Overlays -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <!-- Fixed Ambient Scroll-Scrubbed Solar System Background Layer (Hidden at initial Hero load) -->
+  <div id="cosmic-video-backdrop" aria-hidden="true">
+    <div id="solar-video-tilt-wrapper">
+      <video
+        id="solar-scroll-video"
+        muted
+        playsinline
+        preload="auto"
+        class="hidden"
+      >
+        <source src="From Klickpin.com- Practical Self-Care Routine Ideas for This Year-pin-id-777082110754238178.mp4" type="video/mp4" />
+        <source src="video_1.mp4" type="video/mp4" />
+      </video>
+      <!-- High-Definition Procedural 3D Solar System & Milky Way Zoom Canvas (Active immediately until video file mounts) -->
+      <canvas id="solar-fallback-canvas"></canvas>
+    </div>
+    <div class="cosmic-vignette"></div>
+    <div class="cosmic-neon-rim"></div>
+  </div>
+  <input id="local-solar-video-picker" type="file" accept="video/mp4,video/*" class="hidden" />
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-white/5">
+    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-electric via-cobalt to-violetGlow shadow-[0_0_12px_#00D2FF]"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. TERMINAL PRELOADER SEQUENCE                                        -->
+  <!-- ===================================================================== -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-obsidian flex items-center justify-center p-6 transition-opacity duration-700">
+    <div class="w-full max-w-lg glass-panel rounded-2xl p-6 sm:p-8 border border-electric/30 shadow-[0_0_60px_rgba(0,210,255,0.16)]">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+          <span class="ml-2 font-mono text-xs text-zinc-400">fawaz_os://boot_sequence</span>
+        </div>
+        <span id="preloader-percent" class="font-mono text-xs text-electric font-semibold">0%</span>
+      </div>
+
+      <div id="preloader-logs" class="font-mono text-xs sm:text-sm space-y-2.5 text-zinc-300 min-h-[120px]">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <div class="mt-6 h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+        <div id="preloader-bar" class="h-full w-0 bg-gradient-to-r from-electric to-violetGlow transition-all duration-200"></div>
+      </div>
+
+      <div class="mt-4 flex justify-between items-center text-[11px] font-mono text-zinc-500">
+        <span>WEBGL 2.0 • THREE.JS R128</span>
+        <button id="skip-preloader" class="text-zinc-400 hover:text-electric underline underline-offset-4 transition-colors">
+          Skip [ESC]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY FLOATING GLASSMORPHIC NAVIGATION BAR                        -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-3 left-0 right-0 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
+    <nav aria-label="Primary Navigation" class="max-w-6xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between pointer-events-auto border border-white/10">
+      <!-- Brand Identity -->
+      <a href="#home" class="magnetic-target flex items-center gap-2.5 group" data-sound="click">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-electric/20 to-violetGlow/20 border border-electric/40 flex items-center justify-center shadow-[0_0_20px_rgba(0,210,255,0.2)] group-hover:border-electric transition-all">
+          <span class="font-mono font-bold text-sm text-electric">FS</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white">Fawaz Siddiqui</span>
+          <span class="font-mono text-[10px] text-zinc-400 hidden sm:inline">DEV // INNOVATOR</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-400">
+        <li>
+          <a href="#home" class="nav-link active relative py-1 hover:text-white transition-colors" data-section="home">
+            Home
+            <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-electric to-violetGlow rounded-full transition-all duration-300 opacity-0"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#about" class="nav-link relative py-1 hover:text-white transition-colors" data-section="about">
+            About
+            <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-electric to-violetGlow rounded-full transition-all duration-300 opacity-0"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#workspace" class="nav-link relative py-1 hover:text-white transition-colors" data-section="workspace">
+            Workspace
+            <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-electric to-violetGlow rounded-full transition-all duration-300 opacity-0"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#skills" class="nav-link relative py-1 hover:text-white transition-colors" data-section="skills">
+            Skills
+            <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-electric to-violetGlow rounded-full transition-all duration-300 opacity-0"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="nav-link relative py-1 hover:text-white transition-colors" data-section="projects">
+            Projects
+            <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-electric to-violetGlow rounded-full transition-all duration-300 opacity-0"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#journey" class="nav-link relative py-1 hover:text-white transition-colors" data-section="journey">
+            Journey
+            <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-electric to-violetGlow rounded-full transition-all duration-300 opacity-0"></span>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="nav-link relative py-1 hover:text-white transition-colors" data-section="contact">
+            Contact
+            <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-electric to-violetGlow rounded-full transition-all duration-300 opacity-0"></span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Controls: Sound Synthesizer Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="sound-toggle"
+          type="button"
+          aria-pressed="false"
+          title="Toggle Futuristic UI Sound Effects"
+          class="magnetic-target flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 transition-all"
+        >
+          <i id="sound-icon-off" data-lucide="volume-x" class="w-4 h-4 text-zinc-400"></i>
+          <i id="sound-icon-on" data-lucide="volume-2" class="w-4 h-4 text-electric hidden"></i>
+          <span id="sound-label" class="hidden sm:inline">SFX: OFF</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open Navigation Menu"
+          class="lg:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 transition-colors"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+    <div class="relative ml-auto w-72 max-w-[82vw] h-full bg-charcoal border-l border-white/10 p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-white/10">
+          <span class="font-mono text-xs text-electric tracking-wider uppercase">Navigation // FS</span>
+          <button id="close-mobile-drawer" type="button" aria-label="Close Menu" class="p-2 rounded-xl bg-white/5 text-zinc-300 hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <ul class="mt-6 space-y-2 font-display text-lg">
+          <li><a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-zinc-200 hover:text-electric transition-colors">01. Home</a></li>
+          <li><a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-zinc-200 hover:text-electric transition-colors">02. About Me</a></li>
+          <li><a href="#workspace" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-zinc-200 hover:text-electric transition-colors">03. 3D Workspace</a></li>
+          <li><a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-zinc-200 hover:text-electric transition-colors">04. Skills</a></li>
+          <li><a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-zinc-200 hover:text-electric transition-colors">05. Projects</a></li>
+          <li><a href="#journey" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-zinc-200 hover:text-electric transition-colors">06. Journey</a></li>
+          <li><a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-zinc-200 hover:text-electric transition-colors">07. Contact</a></li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 font-mono text-xs text-zinc-400">
+        <p class="text-electric">Class 12 ISC Student</p>
+        <p class="mt-1">Learning today, building tomorrow.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. HERO SECTION – IMMERSIVE 3D INTRODUCTION                           -->
+  <!-- ===================================================================== -->
+  <section id="home" class="relative min-h-screen w-full flex items-center overflow-hidden pt-24 pb-16">
+    <!-- Full-Bleed Interactive Three.js 3D Canvas -->
+    <div id="hero-canvas-container" class="absolute inset-0 z-0"></div>
+
+    <!-- Ambient Radial Glows -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-electric/15 blur-[130px] z-0"></div>
+    <div class="pointer-events-none absolute bottom-10 right-0 w-[28rem] h-[28rem] rounded-full bg-violetGlow/15 blur-[150px] z-0"></div>
+
+    <!-- Foreground Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pointer-events-none">
+      <div class="lg:col-span-7 space-y-6 pointer-events-auto">
+        <!-- Status Pill -->
+        <div class="hero-reveal inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-electric/30 text-xs font-mono text-zinc-200">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-electric opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-electric"></span>
+          </span>
+          <span>CLASS 12 ISC STUDENT • ASPIRING TECHNOLOGIST</span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="hero-reveal font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.06]">
+          Hi, I'm <br class="hidden sm:block" />
+          <span class="bg-gradient-to-r from-white via-zinc-100 to-electric bg-clip-text text-transparent">
+            Fawaz Siddiqui.
+          </span>
+        </h1>
+
+        <!-- Typing Subheading -->
+        <div class="hero-reveal min-h-[2.25rem] sm:min-h-[2.75rem] flex items-center">
+          <p id="hero-typing-text" class="typing-caret font-mono text-base sm:text-xl lg:text-2xl text-electric font-medium"></p>
+        </div>
+
+        <!-- Description -->
+        <p class="hero-reveal text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed font-normal">
+          Exploring the intersection of technology, artificial intelligence, creativity, and innovation.
+          <span class="text-white font-medium">Learning today, building tomorrow.</span>
+        </p>
+
+        <!-- Magnetic Interactive CTA Buttons -->
+        <div class="hero-reveal flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href="#projects"
+            class="magnetic-target group relative inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-electric to-cobalt text-obsidian font-display font-bold text-sm sm:text-base shadow-[0_0_30px_rgba(0,210,255,0.35)] hover:shadow-[0_0_45px_rgba(0,210,255,0.6)] transition-all"
+          >
+            <span>Explore My Work</span>
+            <i data-lucide="arrow-down-right" class="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"></i>
+          </a>
+
+          <a
+            href="#contact"
+            class="magnetic-target group inline-flex items-center gap-3 px-7 py-4 rounded-2xl glass-panel hover:bg-white/10 border border-white/15 hover:border-violetGlow/60 text-white font-display font-semibold text-sm sm:text-base transition-all"
+          >
+            <span>Let's Connect</span>
+            <i data-lucide="sparkles" class="w-4 h-4 text-violetGlow group-hover:rotate-12 transition-transform"></i>
+          </a>
+        </div>
+
+        <!-- Interactive 3D Scene Hint -->
+        <div class="hero-reveal pt-4 flex flex-wrap items-center gap-6 text-xs font-mono text-zinc-400">
+          <span class="flex items-center gap-2">
+            <i data-lucide="mouse-pointer-2" class="w-3.5 h-3.5 text-electric"></i>
+            Move cursor to orbit 3D hardware
+          </span>
+          <span class="flex items-center gap-2">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-violetGlow"></i>
+            Scroll-reactive depth engine
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Floating Glass HUD Card (Complements 3D Scene) -->
+      <div class="lg:col-span-5 hidden lg:flex justify-end pointer-events-none">
+        <div class="hero-reveal glass-panel rounded-2xl p-5 w-72 border border-white/10 space-y-3 pointer-events-auto tilt-card">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-electric flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-electric animate-pulse"></span>
+              3D_SCENE_ACTIVE
+            </span>
+            <span class="text-zinc-500">PARALLAX</span>
+          </div>
+          <div class="p-3 rounded-xl bg-obsidian/80 border border-white/5 font-mono text-[11px] text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Live Telemetry</div>
+            <div><span class="text-violetGlow">const</span> focus = <span class="text-electric">"AI & Web Dev"</span>;</div>
+            <div><span class="text-violetGlow">const</span> board = <span class="text-emerald-400">"ISC Class 12"</span>;</div>
+            <div><span class="text-violetGlow">let</span> curiosity = <span class="text-amber-300">Infinity</span>;</div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 pt-1">
+            <span>CURSOR VECTORS</span>
+            <span id="telemetry-coords" class="text-electric">X: 0.00 | Y: 0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Scroll Cue -->
+    <a href="#about" aria-label="Scroll to About Section" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-zinc-400 hover:text-electric transition-colors">
+      <span class="font-mono text-[10px] tracking-[0.25em] uppercase">Scroll</span>
+      <div class="w-5 h-8 rounded-full border border-white/20 flex justify-center p-1">
+        <div class="w-1 h-2 rounded-full bg-electric animate-bounce"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3B. SCROLL-SCRUBBED SOLAR SYSTEM TRANSITION STAGE                     -->
+  <!--     (Appears right after Hero Name, scrubs solar zoom on scroll)       -->
+  <!-- ===================================================================== -->
+  <section id="solar-scroll-stage" class="relative z-10 h-[155vh] w-full select-none" aria-label="Cosmic Orbital Transition">
+    <div class="sticky top-0 h-screen w-full flex flex-col justify-between p-4 sm:p-8 lg:p-12 overflow-hidden pointer-events-none">
+      <!-- Top Orbital Telemetry HUD -->
+      <div id="solar-hud-top" class="mt-16 sm:mt-20 flex flex-wrap items-center justify-between gap-3 opacity-0 transition-opacity duration-300">
+        <div class="glass-panel rounded-2xl px-4 py-2.5 border border-electric/30 flex items-center gap-3">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-electric opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-electric"></span>
+          </span>
+          <span class="font-mono text-[11px] sm:text-xs tracking-wider text-electric font-semibold">
+            ORBITAL_SYNC // SOLAR_SYS_ZOOM
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pointer-events-auto">
+          <button
+            id="trigger-local-video-btn"
+            type="button"
+            title="Load local MP4 video file if exported standalone"
+            class="glass-panel hover:border-electric/60 rounded-2xl px-3.5 py-2 border border-white/15 font-mono text-[10px] sm:text-[11px] text-zinc-300 hover:text-electric transition-colors flex items-center gap-1.5"
+          >
+            <i data-lucide="film" class="w-3.5 h-3.5 text-electric"></i>
+            <span id="solar-source-label">3D COSMOS ENGINE</span>
+          </button>
+
+          <div class="glass-panel rounded-2xl px-4 py-2 border border-violetGlow/30 flex items-center gap-3 font-mono text-[11px] sm:text-xs text-zinc-300 pointer-events-none">
+            <span>TIME: <strong id="solar-hud-time" class="text-white">00:00.0s</strong></span>
+            <span class="text-white/20">|</span>
+            <span>ZOOM: <strong id="solar-hud-depth" class="text-electric">0%</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Subtle Cosmic Horizon Narrative -->
+      <div id="solar-hud-center" class="max-w-xl mx-auto text-center space-y-3 opacity-0 transform translate-y-4">
+        <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-electric/90">
+          PHYSICS • CURIOSITY • SCALE
+        </p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white/95 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+          From Cosmic Mechanics to <span class="bg-gradient-to-r from-electric to-violetGlow bg-clip-text text-transparent">Digital Intelligence.</span>
+        </h2>
+      </div>
+
+      <!-- Bottom Scroll Scrub Progress Track -->
+      <div id="solar-hud-bottom" class="max-w-md mx-auto w-full glass-panel rounded-2xl px-4 py-3 border border-white/10 opacity-0">
+        <div class="flex items-center justify-between font-mono text-[10px] text-zinc-400 mb-1.5">
+          <span>MILKY WAY WIDE</span>
+          <span class="text-violet-300">SCROLL TO TRAVERSE</span>
+          <span>INNER ORBIT</span>
+        </div>
+        <div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+          <div id="solar-hud-bar" class="h-full w-0 bg-gradient-to-r from-electric via-cobalt to-violetGlow shadow-[0_0_10px_#00D2FF]"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider relative z-10"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. ABOUT ME – DIGITAL IDENTITY ("Beyond the Screen.")                 -->
+  <!-- ===================================================================== -->
+  <section id="about" class="relative z-10 py-24 sm:py-32 overflow-hidden cosmic-section-veil">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="scroll-reveal max-w-3xl mb-14">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-electric">// 01. Digital Identity</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-3 tracking-tight">
+          Beyond the <span class="bg-gradient-to-r from-electric to-violetGlow bg-clip-text text-transparent">Screen.</span>
+        </h2>
+        <p class="text-zinc-300 text-base sm:text-lg mt-4 leading-relaxed">
+          I'm Fawaz Siddiqui, a Class 12 ISC student with a growing passion for technology and digital innovation. I enjoy exploring how things work, understanding complex concepts, and developing new skills in programming, AI, and web development.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left Column: Interactive 3D Profile Card + Secondary Three.js 3D Cube -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="scroll-reveal tilt-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 relative overflow-hidden group">
+            <div class="absolute -top-20 -right-20 w-52 h-52 rounded-full bg-electric/15 blur-3xl group-hover:bg-electric/25 transition-all"></div>
+
+            <!-- Floating 3D Portrait / Avatar Frame -->
+            <div class="relative flex flex-col sm:flex-row lg:flex-col items-center gap-6">
+              <div class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-2xl p-[2px] bg-gradient-to-br from-electric via-cobalt to-violetGlow shadow-[0_0_35px_rgba(0,210,255,0.25)] animate-float-slow">
+                <div class="w-full h-full rounded-[14px] bg-charcoal overflow-hidden relative flex items-center justify-center">
+                  <!-- Stylized Futuristic Developer Avatar SVG -->
+                  <svg viewBox="0 0 200 200" class="w-full h-full" role="img" aria-label="Fawaz Siddiqui Futuristic Digital Avatar">
+                    <defs>
+                      <linearGradient id="avatarBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#101014" />
+                        <stop offset="100%" stop-color="#18181D" />
+                      </linearGradient>
+                      <linearGradient id="neonRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00D2FF" />
+                        <stop offset="100%" stop-color="#8B5CF6" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="200" height="200" fill="url(#avatarBg)" />
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#neonRim)" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" />
+                    <circle cx="100" cy="100" r="64" fill="none" stroke="#00D2FF" stroke-width="0.6" opacity="0.25" />
+                    <path d="M44 190 C44 148, 156 148, 156 190 Z" fill="#09090D" stroke="url(#neonRim)" stroke-width="1.5" />
+                    <rect x="88" y="114" width="24" height="26" rx="8" fill="#1F2430" />
+                    <ellipse cx="100" cy="88" rx="30" ry="36" fill="#232938" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+                    <path d="M70 84 C68 52, 132 52, 130 84 C126 66, 74 66, 70 84 Z" fill="#0D0F14" />
+                    <path d="M72 72 Q100 44 128 72 Q115 58 100 62 Q85 58 72 72 Z" fill="#141821" />
+                    <rect x="76" y="81" width="20" height="12" rx="3" fill="rgba(0,210,255,0.12)" stroke="#00D2FF" stroke-width="1.5" />
+                    <rect x="104" y="81" width="20" height="12" rx="3" fill="rgba(139,92,246,0.12)" stroke="#00D2FF" stroke-width="1.5" />
+                    <line x1="96" y1="86" x2="104" y2="86" stroke="#00D2FF" stroke-width="1.5" />
+                    <rect x="64" y="160" width="72" height="20" rx="6" fill="#050505" stroke="#00D2FF" stroke-width="1" />
+                    <text x="100" y="174" text-anchor="middle" fill="#00D2FF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">FS // ISC-12</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="text-center sm:text-left lg:text-center">
+                <h3 class="font-display text-2xl font-bold text-white">Fawaz Siddiqui</h3>
+                <p class="font-mono text-xs text-electric mt-1">Class 12 ISC • St. Joseph Inter College</p>
+                <p class="text-xs text-zinc-400 mt-1">Thakurganj (CISCE Board)</p>
+                <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violetGlow/15 border border-violetGlow/35 text-[11px] font-mono text-violet-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-violetGlow"></span>
+                  Beginner / Actively Learning
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Secondary Three.js Rotating 3D Tech Cube -->
+            <div class="mt-6 pt-5 border-t border-white/10">
+              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-2">
+                <span>INTERACTIVE 3D IDENTITY CORE</span>
+                <span class="text-electric">DRAG / HOVER</span>
+              </div>
+              <div id="about-cube-container" class="w-full h-44 rounded-2xl bg-obsidian/80 border border-white/10 overflow-hidden relative"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Structured Identity Cards, Subjects, Strengths & Philosophy -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+          <!-- Quick Details Grid -->
+          <div class="scroll-reveal grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="tilt-card glass-panel rounded-2xl p-5 border border-white/10">
+              <div class="flex items-center gap-2.5 text-electric font-mono text-xs mb-1.5">
+                <i data-lucide="user-check" class="w-4 h-4"></i>
+                <span>IDENTITY</span>
+              </div>
+              <p class="font-display font-semibold text-base text-white">Fawaz Siddiqui</p>
+              <p class="text-xs text-zinc-400 mt-0.5">Student & Aspiring Technologist</p>
+            </div>
+
+            <div class="tilt-card glass-panel rounded-2xl p-5 border border-white/10">
+              <div class="flex items-center gap-2.5 text-violetGlow font-mono text-xs mb-1.5">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                <span>EDUCATION</span>
+              </div>
+              <p class="font-display font-semibold text-base text-white">Class 12 (ISC — CISCE Board)</p>
+              <p class="text-xs text-zinc-400 mt-0.5">St. Joseph Inter College, Thakurganj</p>
+            </div>
+
+            <div class="tilt-card glass-panel rounded-2xl p-5 border border-white/10">
+              <div class="flex items-center gap-2.5 text-electric font-mono text-xs mb-1.5">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>CORE INTERESTS</span>
+              </div>
+              <p class="font-display font-semibold text-sm text-white">Technology, AI, Web Development, Physics & Digital Innovation</p>
+            </div>
+
+            <div class="tilt-card glass-panel rounded-2xl p-5 border border-white/10">
+              <div class="flex items-center gap-2.5 text-emerald-400 font-mono text-xs mb-1.5">
+                <i data-lucide="target" class="w-4 h-4"></i>
+                <span>PRIMARY GOAL</span>
+              </div>
+              <p class="font-display font-semibold text-sm text-white">Building a career in technology & continuously improving my skills</p>
+            </div>
+          </div>
+
+          <!-- Academic Subjects & Personal Strengths -->
+          <div class="scroll-reveal glass-panel rounded-2xl p-6 border border-white/10 space-y-5">
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">ISC Academic Stream Subjects</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">Computer Science</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">Physics</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">Chemistry</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">Biology</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">English</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">Physical Education</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Core Personal Strengths</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-electric/10 border border-electric/30 text-xs font-mono text-electric">Curiosity</span>
+                <span class="px-3 py-1.5 rounded-xl bg-violetGlow/10 border border-violetGlow/30 text-xs font-mono text-violet-300">Self-Learning</span>
+                <span class="px-3 py-1.5 rounded-xl bg-electric/10 border border-electric/30 text-xs font-mono text-electric">Logical Thinking</span>
+                <span class="px-3 py-1.5 rounded-xl bg-violetGlow/10 border border-violetGlow/30 text-xs font-mono text-violet-300">Problem Solving</span>
+                <span class="px-3 py-1.5 rounded-xl bg-electric/10 border border-electric/30 text-xs font-mono text-electric">Adaptability</span>
+                <span class="px-3 py-1.5 rounded-xl bg-violetGlow/10 border border-violetGlow/30 text-xs font-mono text-violet-300">Consistency</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Philosophy Quote Card -->
+          <div class="scroll-reveal glass-panel rounded-2xl p-6 border border-electric/25 bg-gradient-to-r from-electric/[0.06] to-violetGlow/[0.06] relative">
+            <div class="flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-electric/15 border border-electric/30 text-electric shrink-0">
+                <i data-lucide="quote" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-electric mb-1.5">Personal Philosophy</p>
+                <blockquote class="font-display text-base sm:text-lg font-medium text-white leading-relaxed">
+                  “Learning never stops. Every new skill, every challenge and every experience is an opportunity to become better than yesterday.”
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider relative z-10"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. MY DIGITAL WORKSPACE – SPECIAL 3D VISUAL SECTION                   -->
+  <!-- ===================================================================== -->
+  <section id="workspace" class="relative z-10 py-24 sm:py-32 overflow-hidden cosmic-section-veil-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-electric">// 02. Interactive 3D Lab</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-3 tracking-tight">
+            My Digital <span class="bg-gradient-to-r from-electric to-violetGlow bg-clip-text text-transparent">Workspace.</span>
+          </h2>
+          <p class="text-zinc-300 text-base max-w-2xl mt-3">
+            Explore an interactive 3D developer desk environment featuring a matte-black workstation, floating mechanical keys, glowing silicon processor architecture, and live terminal shell.
+          </p>
+        </div>
+
+        <!-- Camera Preset Buttons -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="3D Workspace Camera Views">
+          <button type="button" data-cam="overview" class="ws-cam-btn active px-4 py-2 rounded-xl font-mono text-xs bg-electric text-obsidian font-bold shadow-[0_0_20px_rgba(0,210,255,0.35)] transition-all">
+            Overview
+          </button>
+          <button type="button" data-cam="terminal" class="ws-cam-btn px-4 py-2 rounded-xl font-mono text-xs glass-panel text-zinc-300 hover:text-white border border-white/10 transition-all">
+            Code Terminal
+          </button>
+          <button type="button" data-cam="chip" class="ws-cam-btn px-4 py-2 rounded-xl font-mono text-xs glass-panel text-zinc-300 hover:text-white border border-white/10 transition-all">
+            Hardware Chip
+          </button>
+          <button type="button" data-cam="keyboard" class="ws-cam-btn px-4 py-2 rounded-xl font-mono text-xs glass-panel text-zinc-300 hover:text-white border border-white/10 transition-all">
+            Keyboard
+          </button>
+        </div>
+      </div>
+
+      <!-- Main 3D Workspace Stage + Interactive CLI Terminal -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- 3D Three.js Workspace Viewport -->
+        <div class="lg:col-span-7 relative rounded-3xl overflow-hidden glass-panel border border-white/10 min-h-[400px] sm:min-h-[480px] flex flex-col justify-between">
+          <div id="workspace-canvas-container" class="absolute inset-0 z-0"></div>
+
+          <!-- Top HUD Overlay -->
+          <div class="relative z-10 p-4 sm:p-5 flex items-center justify-between pointer-events-none">
+            <div class="px-3 py-1.5 rounded-xl bg-obsidian/80 backdrop-blur-md border border-white/10 font-mono text-[11px] text-zinc-300 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>STUDIO_RIG // RIM_LIGHTING_ON</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-obsidian/80 backdrop-blur-md border border-electric/30 font-mono text-[11px] text-electric">
+              <span id="ws-active-view-label">VIEW: OVERVIEW</span>
+            </div>
+          </div>
+
+          <!-- Bottom Hardware Badges -->
+          <div class="relative z-10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-obsidian/85 border border-white/10 font-mono text-[10px] text-zinc-300">MATTE MECHANICAL KEYS</span>
+              <span class="px-2.5 py-1 rounded-lg bg-obsidian/85 border border-white/10 font-mono text-[10px] text-zinc-300">SILICON AI CORE</span>
+              <span class="px-2.5 py-1 rounded-lg bg-obsidian/85 border border-white/10 font-mono text-[10px] text-zinc-300">DUAL CODE PANELS</span>
+            </div>
+            <span class="font-mono text-[10px] text-zinc-400 bg-obsidian/80 px-2.5 py-1 rounded-lg">Move pointer to inspect</span>
+          </div>
+        </div>
+
+        <!-- Interactive Command-Line Terminal Window -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl border border-white/10 flex flex-col overflow-hidden min-h-[400px] sm:min-h-[480px]">
+          <!-- Terminal Header -->
+          <div class="px-5 py-3.5 bg-obsidian/90 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+              <span class="ml-2 font-mono text-xs text-zinc-300">fawaz@dev-lab:~</span>
+            </div>
+            <span class="font-mono text-[11px] text-electric">INTERACTIVE CLI</span>
+          </div>
+
+          <!-- Terminal Output Area -->
+          <div id="terminal-output" class="flex-1 p-5 font-mono text-xs sm:text-[13px] text-zinc-300 space-y-2.5 overflow-y-auto max-h-[340px] bg-obsidian/60">
+            <div class="text-electric">Welcome to Fawaz Siddiqui's Interactive Developer Shell v2.6</div>
+            <div class="text-zinc-400">Type a command below or click a quick-command chip:</div>
+            <div class="text-zinc-500">Available: <span class="text-white">help</span>, <span class="text-white">about</span>, <span class="text-white">skills</span>, <span class="text-white">goals</span>, <span class="text-white">clear</span></div>
+          </div>
+
+          <!-- Quick Command Chips -->
+          <div class="px-4 py-2.5 bg-charcoal/90 border-t border-white/5 flex flex-wrap gap-1.5">
+            <button type="button" data-cmd="help" class="term-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-electric/20 border border-white/10 hover:border-electric/40 font-mono text-[11px] text-zinc-300 hover:text-electric transition-colors">help</button>
+            <button type="button" data-cmd="about" class="term-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-electric/20 border border-white/10 hover:border-electric/40 font-mono text-[11px] text-zinc-300 hover:text-electric transition-colors">about</button>
+            <button type="button" data-cmd="skills" class="term-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-electric/20 border border-white/10 hover:border-electric/40 font-mono text-[11px] text-zinc-300 hover:text-electric transition-colors">skills</button>
+            <button type="button" data-cmd="goals" class="term-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-electric/20 border border-white/10 hover:border-electric/40 font-mono text-[11px] text-zinc-300 hover:text-electric transition-colors">goals</button>
+            <button type="button" data-cmd="clear" class="term-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-violetGlow/20 border border-white/10 hover:border-violetGlow/40 font-mono text-[11px] text-zinc-300 hover:text-violet-300 transition-colors">clear</button>
+          </div>
+
+          <!-- Terminal Input Line -->
+          <form id="terminal-form" class="px-4 py-3 bg-obsidian border-t border-white/10 flex items-center gap-2">
+            <span class="font-mono text-xs text-electric font-bold">$</span>
+            <input
+              id="terminal-input"
+              type="text"
+              autocomplete="off"
+              placeholder="Enter command (e.g. help)..."
+              aria-label="Terminal Command Input"
+              class="flex-1 bg-transparent font-mono text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none"
+            />
+            <button type="submit" class="px-3 py-1 rounded-lg bg-electric/15 hover:bg-electric/25 border border-electric/40 font-mono text-xs text-electric transition-colors">
+              Run
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider relative z-10"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SKILLS – INTERACTIVE 3D TECHNOLOGY DISPLAY                         -->
+  <!-- ===================================================================== -->
+  <section id="skills" class="relative z-10 py-24 sm:py-32 overflow-hidden cosmic-section-veil">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header + Category Filter -->
+      <div class="scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-electric">// 03. Knowledge & Exploration</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-3 tracking-tight">
+            Technologies & <span class="bg-gradient-to-r from-electric to-violetGlow bg-clip-text text-transparent">Focus Areas.</span>
+          </h2>
+          <p class="text-zinc-300 text-base max-w-2xl mt-3">
+            An honest map of the programming languages, scientific foundations, and digital disciplines I am actively learning and practicing every day.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Skill Categories">
+          <button type="button" data-filter="all" class="skill-filter-btn active px-4 py-2 rounded-xl font-mono text-xs bg-electric text-obsidian font-bold transition-all">
+            All (12)
+          </button>
+          <button type="button" data-filter="web-prog" class="skill-filter-btn px-4 py-2 rounded-xl font-mono text-xs glass-panel text-zinc-300 hover:text-white border border-white/10 transition-all">
+            Programming & Web
+          </button>
+          <button type="button" data-filter="ai-science" class="skill-filter-btn px-4 py-2 rounded-xl font-mono text-xs glass-panel text-zinc-300 hover:text-white border border-white/10 transition-all">
+            AI & Science
+          </button>
+          <button type="button" data-filter="foundations" class="skill-filter-btn px-4 py-2 rounded-xl font-mono text-xs glass-panel text-zinc-300 hover:text-white border border-white/10 transition-all">
+            Core Foundations
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive 3D-Tilting Skill Cards Grid -->
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Rendered dynamically by JS for clean filter & 3D tilt interactivity -->
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider relative z-10"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. PROJECTS – FUTURISTIC DIGITAL SHOWCASE                             -->
+  <!-- ===================================================================== -->
+  <section id="projects" class="relative z-10 py-24 sm:py-32 overflow-hidden cosmic-section-veil-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-electric">// 04. Project Blueprints</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-3 tracking-tight">
+            Future <span class="bg-gradient-to-r from-electric to-violetGlow bg-clip-text text-transparent">Build Slots.</span>
+          </h2>
+          <p class="text-zinc-300 text-base max-w-2xl mt-3">
+            Dedicated showcase slots prepared for my upcoming web development, Java logic, and AI experiments. Clearly structured as editable templates ready for live deployments.
+          </p>
+        </div>
+
+        <button
+          id="open-template-guide"
+          type="button"
+          class="magnetic-target self-start lg:self-auto inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl glass-panel border border-electric/35 hover:border-electric text-xs font-mono text-electric transition-all"
+        >
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+          <span>How to Replace Placeholders</span>
+        </button>
+      </div>
+
+      <!-- 3 Futuristic Project Placeholder Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <!-- Project Slot 01 -->
+        <article class="scroll-reveal tilt-card glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col justify-between">
+          <div>
+            <!-- Interactive Architectural SVG Preview -->
+            <div class="relative h-52 bg-obsidian overflow-hidden border-b border-white/10">
+              <svg viewBox="0 0 400 220" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" role="img" aria-label="Project Slot 01 Web Architecture Preview">
+                <defs>
+                  <linearGradient id="proj1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#050505" />
+                    <stop offset="100%" stop-color="#131622" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="220" fill="url(#proj1Grad)" />
+                <g stroke="#00D2FF" stroke-opacity="0.18" stroke-width="1">
+                  <line x1="0" y1="44" x2="400" y2="44" />
+                  <line x1="0" y1="110" x2="400" y2="110" />
+                  <line x1="0" y1="176" x2="400" y2="176" />
+                  <line x1="100" y1="0" x2="100" y2="220" />
+                  <line x1="200" y1="0" x2="200" y2="220" />
+                  <line x1="300" y1="0" x2="300" y2="220" />
+                </g>
+                <rect x="65" y="34" width="270" height="152" rx="12" fill="#101014" stroke="#00D2FF" stroke-width="1.5" />
+                <circle cx="84" cy="50" r="3.5" fill="#EF4444" />
+                <circle cx="96" cy="50" r="3.5" fill="#F59E0B" />
+                <circle cx="108" cy="50" r="3.5" fill="#10B981" />
+                <rect x="84" y="68" width="110" height="12" rx="4" fill="#00D2FF" fill-opacity="0.28" />
+                <rect x="84" y="90" width="232" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.12" />
+                <rect x="84" y="106" width="180" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.08" />
+                <rect x="84" y="130" width="105" height="36" rx="8" fill="#8B5CF6" fill-opacity="0.22" stroke="#8B5CF6" stroke-width="1" />
+                <rect x="202" y="130" width="114" height="36" rx="8" fill="#00D2FF" fill-opacity="0.14" stroke="#00D2FF" stroke-width="1" />
+              </svg>
+
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-400/40 font-mono text-[10px] text-amber-300">
+                PLACEHOLDER SLOT // 01
+              </div>
+              <div class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-xl bg-obsidian/90 border border-white/15 flex items-center justify-center text-electric transform translate-y-1 opacity-80 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
+                <span>WEB DEVELOPMENT LAB</span>
+                <span class="text-electric">IN PROGRESS</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-electric transition-colors">
+                Project Slot 01 — Upcoming Web Dev Build
+              </h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Reserved slot for a responsive, interactive front-end web application built while mastering semantic HTML, modern CSS layouts, and interactive JavaScript DOM logic.
+              </p>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">HTML5</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">CSS3</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">JavaScript</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+            <span class="font-mono text-[10px] text-zinc-500">Replace with GitHub & Live Demo</span>
+            <button
+              type="button"
+              data-project-slot="01"
+              class="inspect-project-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-electric/15 hover:bg-electric/25 border border-electric/35 font-mono text-xs text-electric transition-colors"
+            >
+              <span>Inspect Blueprint</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project Slot 02 -->
+        <article class="scroll-reveal tilt-card glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col justify-between">
+          <div>
+            <!-- Interactive Architectural SVG Preview -->
+            <div class="relative h-52 bg-obsidian overflow-hidden border-b border-white/10">
+              <svg viewBox="0 0 400 220" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" role="img" aria-label="Project Slot 02 Java Logic Lab Preview">
+                <rect width="400" height="220" fill="#07080C" />
+                <line x1="110" y1="110" x2="200" y2="62" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="4 4" />
+                <line x1="110" y1="110" x2="200" y2="158" stroke="#00D2FF" stroke-width="1.5" stroke-dasharray="4 4" />
+                <line x1="200" y1="62" x2="295" y2="110" stroke="#00D2FF" stroke-width="1.5" />
+                <line x1="200" y1="158" x2="295" y2="110" stroke="#8B5CF6" stroke-width="1.5" />
+
+                <circle cx="110" cy="110" r="24" fill="#101014" stroke="#00D2FF" stroke-width="1.8" />
+                <text x="110" y="114" text-anchor="middle" fill="#00D2FF" font-family="JetBrains Mono" font-size="10" font-weight="700">INPUT</text>
+
+                <circle cx="200" cy="62" r="22" fill="#101014" stroke="#8B5CF6" stroke-width="1.8" />
+                <text x="200" y="66" text-anchor="middle" fill="#C4B5FD" font-family="JetBrains Mono" font-size="9">OOP</text>
+
+                <circle cx="200" cy="158" r="22" fill="#101014" stroke="#00D2FF" stroke-width="1.8" />
+                <text x="200" y="162" text-anchor="middle" fill="#00D2FF" font-family="JetBrains Mono" font-size="9">ALGO</text>
+
+                <circle cx="295" cy="110" r="25" fill="#101014" stroke="#10B981" stroke-width="1.8" />
+                <text x="295" y="114" text-anchor="middle" fill="#6EE7B7" font-family="JetBrains Mono" font-size="10" font-weight="700">OUT</text>
+              </svg>
+
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-400/40 font-mono text-[10px] text-amber-300">
+                PLACEHOLDER SLOT // 02
+              </div>
+              <div class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-xl bg-obsidian/90 border border-white/15 flex items-center justify-center text-violetGlow transform translate-y-1 opacity-80 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
+                <span>COMPUTER SCIENCE & LOGIC</span>
+                <span class="text-violet-300">LEARNING LAB</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-violet-300 transition-colors">
+                Project Slot 02 — Java Logic & Problem Solving Lab
+              </h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Dedicated repository slot for ISC Class 12 Java programs, object-oriented design exercises, algorithmic problem-solving challenges, and console utilities.
+              </p>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Java</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">OOP Concepts</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Problem Solving</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+            <span class="font-mono text-[10px] text-zinc-500">Replace with GitHub & Live Demo</span>
+            <button
+              type="button"
+              data-project-slot="02"
+              class="inspect-project-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violetGlow/15 hover:bg-violetGlow/25 border border-violetGlow/35 font-mono text-xs text-violet-300 transition-colors"
+            >
+              <span>Inspect Blueprint</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project Slot 03 -->
+        <article class="scroll-reveal tilt-card glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col justify-between">
+          <div>
+            <!-- Interactive Architectural SVG Preview -->
+            <div class="relative h-52 bg-obsidian overflow-hidden border-b border-white/10">
+              <svg viewBox="0 0 400 220" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" role="img" aria-label="Project Slot 03 AI and Physics Experiments Preview">
+                <rect width="400" height="220" fill="#06070B" />
+                <path d="M 30 110 Q 115 35, 200 110 T 370 110" fill="none" stroke="#00D2FF" stroke-width="2" />
+                <path d="M 30 110 Q 115 185, 200 110 T 370 110" fill="none" stroke="#8B5CF6" stroke-width="2" />
+                <circle cx="200" cy="110" r="34" fill="rgba(0,210,255,0.08)" stroke="#00D2FF" stroke-width="1.5" />
+                <circle cx="200" cy="110" r="16" fill="rgba(139,92,246,0.22)" stroke="#8B5CF6" stroke-width="1.5" />
+                <text x="200" y="188" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">AI // PHYSICS SIMULATION SANDBOX</text>
+              </svg>
+
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-400/40 font-mono text-[10px] text-amber-300">
+                PLACEHOLDER SLOT // 03
+              </div>
+              <div class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-xl bg-obsidian/90 border border-white/15 flex items-center justify-center text-electric transform translate-y-1 opacity-80 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
+                <span>AI & CREATIVE TECH</span>
+                <span class="text-electric">EXPLORING</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-electric transition-colors">
+                Project Slot 03 — AI & Interactive Experiments
+              </h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Future sandbox for exploring Artificial Intelligence tools, prompt engineering workflows, physics-inspired visual simulations, and creative coding prototypes.
+              </p>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">AI Fundamentals</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Physics</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Creative Coding</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+            <span class="font-mono text-[10px] text-zinc-500">Replace with GitHub & Live Demo</span>
+            <button
+              type="button"
+              data-project-slot="03"
+              class="inspect-project-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-electric/15 hover:bg-electric/25 border border-electric/35 font-mono text-xs text-electric transition-colors"
+            >
+              <span>Inspect Blueprint</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider relative z-10"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. LEARNING JOURNEY / MY PROGRESS ("Every Expert Was Once a Beginner.")-->
+  <!-- ===================================================================== -->
+  <section id="journey" class="relative z-10 py-24 sm:py-32 overflow-hidden cosmic-section-veil">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="scroll-reveal text-center max-w-3xl mx-auto mb-16">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-electric">// 05. Growth Roadmap</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-3 tracking-tight">
+          Every Expert Was <span class="bg-gradient-to-r from-electric to-violetGlow bg-clip-text text-transparent">Once a Beginner.</span>
+        </h2>
+        <p class="text-zinc-300 text-base mt-4">
+          Step-by-step progression from early curiosity in computers and science to building modern web experiences and exploring Artificial Intelligence.
+        </p>
+      </div>
+
+      <!-- Vertical Animated Timeline -->
+      <div class="relative">
+        <!-- Vertical Spine Line -->
+        <div class="absolute left-5 sm:left-1/2 top-0 bottom-0 w-[2px] bg-white/10 sm:-translate-x-1/2">
+          <div id="timeline-progress-line" class="w-full h-0 bg-gradient-to-b from-electric via-cobalt to-violetGlow shadow-[0_0_15px_#00D2FF]"></div>
+        </div>
+
+        <div class="space-y-10 sm:space-y-12">
+          <!-- Stage 1 -->
+          <div class="timeline-stage relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pl-14 sm:pl-0">
+            <div class="sm:w-[45%] sm:text-right glass-panel rounded-2xl p-6 border border-white/10 hover:border-electric/40 transition-colors">
+              <span class="font-mono text-xs text-electric">STAGE 01 // FOUNDATION</span>
+              <h3 class="font-display text-xl font-bold text-white mt-1">Exploring Technology</h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                Developing deep curiosity about how computers, operating systems, hardware, and digital networks power the modern world.
+              </p>
+            </div>
+            <div class="timeline-node absolute left-5 sm:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-obsidian border-2 border-electric shadow-[0_0_18px_#00D2FF] z-10"></div>
+            <div class="hidden sm:block sm:w-[45%]"></div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="timeline-stage relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pl-14 sm:pl-0">
+            <div class="hidden sm:block sm:w-[45%]"></div>
+            <div class="timeline-node absolute left-5 sm:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-obsidian border-2 border-violetGlow shadow-[0_0_18px_#8B5CF6] z-10"></div>
+            <div class="sm:w-[45%] glass-panel rounded-2xl p-6 border border-white/10 hover:border-violetGlow/40 transition-colors">
+              <span class="font-mono text-xs text-violet-300">STAGE 02 // LOGIC & SYNTAX</span>
+              <h3 class="font-display text-xl font-bold text-white mt-1">Learning Programming</h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                Writing structured code in Java through ISC Computer Science, mastering variables, loops, methods, and algorithmic thinking.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="timeline-stage relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pl-14 sm:pl-0">
+            <div class="sm:w-[45%] sm:text-right glass-panel rounded-2xl p-6 border border-white/10 hover:border-electric/40 transition-colors">
+              <span class="font-mono text-xs text-electric">STAGE 03 // THE OPEN WEB</span>
+              <h3 class="font-display text-xl font-bold text-white mt-1">Understanding Web Development</h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                Crafting clean user interfaces with HTML, CSS, and JavaScript while learning responsive layouts and interactive browser engineering.
+              </p>
+            </div>
+            <div class="timeline-node absolute left-5 sm:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-obsidian border-2 border-electric shadow-[0_0_18px_#00D2FF] z-10"></div>
+            <div class="hidden sm:block sm:w-[45%]"></div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="timeline-stage relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pl-14 sm:pl-0">
+            <div class="hidden sm:block sm:w-[45%]"></div>
+            <div class="timeline-node absolute left-5 sm:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-obsidian border-2 border-violetGlow shadow-[0_0_18px_#8B5CF6] z-10"></div>
+            <div class="sm:w-[45%] glass-panel rounded-2xl p-6 border border-white/10 hover:border-violetGlow/40 transition-colors">
+              <span class="font-mono text-xs text-violet-300">STAGE 04 // INTELLIGENT SYSTEMS</span>
+              <h3 class="font-display text-xl font-bold text-white mt-1">Exploring Artificial Intelligence</h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                Studying AI fundamentals, experimenting with modern AI tools, and understanding how machine intelligence augments human creativity.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 5 -->
+          <div class="timeline-stage relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pl-14 sm:pl-0">
+            <div class="sm:w-[45%] sm:text-right glass-panel rounded-2xl p-6 border border-white/10 hover:border-electric/40 transition-colors">
+              <span class="font-mono text-xs text-electric">STAGE 05 // PRACTICAL CREATION</span>
+              <h3 class="font-display text-xl font-bold text-white mt-1">Building Digital Projects</h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                Turning theoretical knowledge into real interactive websites, coding labs, and creative digital portfolios step by step.
+              </p>
+            </div>
+            <div class="timeline-node absolute left-5 sm:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-obsidian border-2 border-electric shadow-[0_0_18px_#00D2FF] z-10"></div>
+            <div class="hidden sm:block sm:w-[45%]"></div>
+          </div>
+
+          <!-- Stage 6 -->
+          <div class="timeline-stage relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pl-14 sm:pl-0">
+            <div class="hidden sm:block sm:w-[45%]"></div>
+            <div class="timeline-node absolute left-5 sm:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-obsidian border-2 border-emerald-400 shadow-[0_0_18px_#34D399] z-10"></div>
+            <div class="sm:w-[45%] glass-panel rounded-2xl p-6 border border-emerald-400/30 bg-gradient-to-br from-emerald-400/[0.05] to-electric/[0.05]">
+              <span class="font-mono text-xs text-emerald-400">STAGE 06 // HORIZON</span>
+              <h3 class="font-display text-xl font-bold text-white mt-1">Future Innovation</h3>
+              <p class="text-sm text-zinc-300 mt-2 leading-relaxed">
+                Combining computer science, physics, and AI to build impactful solutions and grow into a well-rounded technology innovator.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider relative z-10"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. CONTACT SECTION ("Let's Build Something Interesting.")              -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="relative z-10 py-24 sm:py-32 overflow-hidden cosmic-section-veil-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="scroll-reveal text-center max-w-2xl mx-auto mb-14">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-electric">// 06. Initiate Connection</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-3 tracking-tight">
+          Let's Build Something <span class="bg-gradient-to-r from-electric to-violetGlow bg-clip-text text-transparent">Interesting.</span>
+        </h2>
+        <p class="text-zinc-300 text-base sm:text-lg mt-4">
+          Have an idea, project, or opportunity? I'd love to connect and explore something new.
+        </p>
+      </div>
+
+      <!-- Social / Contact Cards -->
+      <div class="scroll-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <!-- Email Card (Full-Card App Redirect + Copy) -->
+        <div
+          role="link"
+          tabindex="0"
+          data-href="mailto:fawazdollar1@gmail.com?subject=Hello%20Fawaz%20%E2%80%94%20Portfolio%20Inquiry"
+          data-external="false"
+          aria-label="Send email to fawazdollar1@gmail.com"
+          class="contact-redirect-card magnetic-target tilt-card glass-panel rounded-2xl p-5 border border-white/10 hover:border-electric/60 flex flex-col justify-between gap-4 cursor-pointer group transition-all"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-electric/15 border border-electric/35 flex items-center justify-center text-electric group-hover:scale-105 transition-transform">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-electric/10 border border-electric/30 text-electric flex items-center gap-1">
+                <span>DIRECT MAIL</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-base text-white group-hover:text-electric transition-colors mt-4">Email</h3>
+            <p id="contact-val-email" class="font-mono text-xs text-zinc-300 mt-1 break-all">fawazdollar1@gmail.com</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+            <button
+              type="button"
+              data-copy-value="fawazdollar1@gmail.com"
+              data-copy-label="Email"
+              class="copy-contact-btn py-2 px-3 rounded-xl bg-white/5 hover:bg-electric/20 border border-white/10 font-mono text-[11px] text-zinc-200 hover:text-electric transition-colors"
+            >
+              Copy
+            </button>
+            <a
+              href="mailto:fawazdollar1@gmail.com?subject=Hello%20Fawaz%20%E2%80%94%20Portfolio%20Inquiry"
+              class="card-action-link flex-1 text-center py-2 px-3 rounded-xl bg-electric/15 hover:bg-electric/25 border border-electric/35 font-mono text-[11px] text-electric font-medium transition-colors"
+            >
+              Message Mail App
+            </a>
+          </div>
+        </div>
+
+        <!-- Instagram Card (Full-Card App / DM Redirect + Copy) -->
+        <div
+          role="link"
+          tabindex="0"
+          data-href="https://www.instagram.com/ffawazz_01?dmpr=aXU1MmdneWs2emZw&utm_source=qr"
+          data-external="true"
+          aria-label="Message Fawaz Siddiqui on Instagram (@ffawazz_01)"
+          class="contact-redirect-card magnetic-target tilt-card glass-panel rounded-2xl p-5 border border-white/10 hover:border-violetGlow/60 flex flex-col justify-between gap-4 cursor-pointer group transition-all"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-violetGlow/15 border border-violetGlow/35 flex items-center justify-center text-violet-300 group-hover:scale-105 transition-transform">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-violetGlow/15 border border-violetGlow/35 text-violet-300 flex items-center gap-1">
+                <span>DM APP</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-base text-white group-hover:text-violet-300 transition-colors mt-4">Instagram</h3>
+            <p id="contact-val-instagram" class="font-mono text-xs text-zinc-300 mt-1 break-all">@ffawazz_01</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+            <button
+              type="button"
+              data-copy-value="https://www.instagram.com/ffawazz_01?dmpr=aXU1MmdneWs2emZw&utm_source=qr"
+              data-copy-label="Instagram DM Link"
+              class="copy-contact-btn py-2 px-3 rounded-xl bg-white/5 hover:bg-violetGlow/20 border border-white/10 font-mono text-[11px] text-zinc-200 hover:text-violet-300 transition-colors"
+            >
+              Copy
+            </button>
+            <a
+              href="https://www.instagram.com/ffawazz_01?dmpr=aXU1MmdneWs2emZw&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-action-link flex-1 text-center py-2 px-3 rounded-xl bg-violetGlow/15 hover:bg-violetGlow/25 border border-violetGlow/35 font-mono text-[11px] text-violet-300 font-medium transition-colors"
+            >
+              Message on IG
+            </a>
+          </div>
+        </div>
+
+        <!-- GitHub Card (Full-Card Profile Redirect + Copy) -->
+        <div
+          role="link"
+          tabindex="0"
+          data-href="https://github.com/fawazsiddi001"
+          data-external="true"
+          aria-label="Open Fawaz Siddiqui GitHub profile (github.com/fawazsiddi001)"
+          class="contact-redirect-card magnetic-target tilt-card glass-panel rounded-2xl p-5 border border-white/10 hover:border-electric/60 flex flex-col justify-between gap-4 cursor-pointer group transition-all"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-electric/15 border border-electric/35 flex items-center justify-center text-electric group-hover:scale-105 transition-transform">
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-electric/10 border border-electric/30 text-electric flex items-center gap-1">
+                <span>LIVE PROFILE</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-base text-white group-hover:text-electric transition-colors mt-4">GitHub</h3>
+            <p id="contact-val-github" class="font-mono text-xs text-zinc-300 mt-1 break-all">github.com/fawazsiddi001</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+            <button
+              type="button"
+              data-copy-value="https://github.com/fawazsiddi001"
+              data-copy-label="GitHub URL"
+              class="copy-contact-btn py-2 px-3 rounded-xl bg-white/5 hover:bg-electric/20 border border-white/10 font-mono text-[11px] text-zinc-200 hover:text-electric transition-colors"
+            >
+              Copy
+            </button>
+            <a
+              href="https://github.com/fawazsiddi001"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-action-link flex-1 text-center py-2 px-3 rounded-xl bg-electric/15 hover:bg-electric/25 border border-electric/35 font-mono text-[11px] text-electric font-medium transition-colors"
+            >
+              Open GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- LinkedIn Card (Optional / Editable Placeholder Slot) -->
+        <div class="tilt-card glass-panel rounded-2xl p-5 border border-white/10 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center text-zinc-300">
+                <i data-lucide="linkedin" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-400">ADD URL WHEN ACTIVE</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-white mt-4">LinkedIn</h3>
+            <p id="contact-val-linkedin" class="font-mono text-xs text-zinc-400 mt-1 break-all">linkedin.com/in/fawaz-siddiqui</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+            <button
+              type="button"
+              data-copy-value="linkedin.com/in/fawaz-siddiqui"
+              data-copy-label="LinkedIn"
+              class="copy-contact-btn flex-1 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-zinc-300 hover:text-white transition-colors"
+            >
+              Copy
+            </button>
+            <button
+              type="button"
+              data-edit-contact="LinkedIn"
+              data-target-id="contact-val-linkedin"
+              class="edit-contact-btn py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-zinc-400 hover:text-white transition-colors"
+            >
+              Edit
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Direct Message Composer -->
+      <div class="scroll-reveal glass-panel rounded-3xl p-6 sm:p-10 border border-white/10 max-w-3xl mx-auto">
+        <div class="flex items-center justify-between pb-5 mb-6 border-b border-white/10">
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Send a Direct Signal</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Compose a message or collaboration idea directly below.</p>
+          </div>
+          <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 font-mono text-xs text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            OPEN TO LEARN
+          </span>
+        </div>
+
+        <form id="contact-message-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="sender-name" class="block font-mono text-xs text-zinc-400 mb-1.5">Your Name</label>
+              <input
+                id="sender-name"
+                type="text"
+                required
+                placeholder="e.g. Aarav Verma"
+                class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/10 focus:border-electric text-sm text-white placeholder-zinc-600 focus:outline-none transition-colors"
+              />
+            </div>
+            <div>
+              <label for="sender-email" class="block font-mono text-xs text-zinc-400 mb-1.5">Your Email</label>
+              <input
+                id="sender-email"
+                type="email"
+                required
+                placeholder="you@domain.com"
+                class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/10 focus:border-electric text-sm text-white placeholder-zinc-600 focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="sender-message" class="block font-mono text-xs text-zinc-400 mb-1.5">Message / Idea</label>
+            <textarea
+              id="sender-message"
+              rows="4"
+              required
+              placeholder="Hi Fawaz, let's connect about web development, AI, or a student project..."
+              class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/10 focus:border-electric text-sm text-white placeholder-zinc-600 focus:outline-none transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <span class="font-mono text-xs text-zinc-500">Opens mail client • Instant confirmation</span>
+            <button
+              type="submit"
+              class="magnetic-target inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-electric to-cobalt text-obsidian font-display font-bold text-sm shadow-[0_0_25px_rgba(0,210,255,0.3)] hover:shadow-[0_0_40px_rgba(0,210,255,0.55)] transition-all"
+            >
+              <span>Transmit Message</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation Banner (Hidden by default) -->
+        <div id="contact-confirmation" class="hidden mt-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 flex items-start gap-3">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+          <div>
+            <p class="font-display font-semibold text-sm text-white">Message Logged Successfully!</p>
+            <p id="confirmation-detail" class="text-xs text-zinc-300 mt-0.5"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 border-t border-white/10 bg-obsidian py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-mono font-bold text-sm text-electric">FS // 2026</span>
+        <span class="text-xs text-zinc-400">Fawaz Siddiqui — Class 12 ISC Student & Aspiring Technologist</span>
+      </div>
+      <div class="flex items-center gap-5 font-mono text-xs text-zinc-400">
+        <a href="#home" class="hover:text-electric transition-colors">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE MODAL (Project Blueprint & Contact Placeholder Editor)    -->
+  <!-- ===================================================================== -->
+  <div id="universal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="modal-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+    <div class="relative w-full max-w-lg glass-panel rounded-3xl p-6 sm:p-8 border border-electric/35 shadow-[0_0_60px_rgba(0,210,255,0.2)] z-10">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <span id="modal-tag" class="font-mono text-xs text-electric uppercase tracking-wider">BLUEPRINT INSPECTOR</span>
+        <button id="close-modal-btn" type="button" aria-label="Close Modal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <h3 id="modal-title" class="font-display text-2xl font-bold text-white mt-4">Title</h3>
+      <div id="modal-body" class="mt-3 text-sm text-zinc-300 space-y-3 leading-relaxed"></div>
+      <div id="modal-footer" class="mt-6 pt-4 border-t border-white/10 flex justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Pill -->
+  <div id="toast-pill" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl glass-panel border border-electric/45 shadow-[0_0_25px_rgba(0,210,255,0.25)] font-mono text-xs text-white">
+    <span class="w-2 h-2 rounded-full bg-electric"></span>
+    <span id="toast-text">Copied to clipboard!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN JAVASCRIPT APPLICATION ENGINE                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobileOrTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches || window.innerWidth < 768;
+
+      // ===================================================================
+      // 1. WEB AUDIO API FUTURISTIC SYNTHESIZER (OPT-IN ONLY, OFF BY DEFAULT)
+      // ===================================================================
+      const SoundFX = (() => {
+        let enabled = false;
+        let audioCtx = null;
+
+        function ensureContext() {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              audioCtx = new AudioContextClass();
+            }
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        }
+
+        function playTone(freq = 520, duration = 0.06, type = 'sine', gainVal = 0.035) {
+          if (!enabled) return;
+          try {
+            ensureContext();
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + duration);
+
+            gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+          } catch (e) {
+            // Silently ignore audio errors
+          }
+        }
+
+        return {
+          toggle() {
+            enabled = !enabled;
+            if (enabled) {
+              ensureContext();
+              playTone(640, 0.09, 'triangle', 0.05);
+            }
+            return enabled;
+          },
+          hover() {
+            playTone(440, 0.04, 'sine', 0.02);
+          },
+          click() {
+            playTone(720, 0.07, 'triangle', 0.04);
+          }
+        };
+      })();
+
+      const soundToggleBtn = document.getElementById('sound-toggle');
+      const soundIconOff = document.getElementById('sound-icon-off');
+      const soundIconOn = document.getElementById('sound-icon-on');
+      const soundLabel = document.getElementById('sound-label');
+
+      soundToggleBtn.addEventListener('click', () => {
+        const isOn = SoundFX.toggle();
+        soundToggleBtn.setAttribute('aria-pressed', String(isOn));
+        soundIconOff.classList.toggle('hidden', isOn);
+        soundIconOn.classList.toggle('hidden', !isOn);
+        soundLabel.textContent = isOn ? 'SFX: ON' : 'SFX: OFF';
+        soundToggleBtn.classList.toggle('border-electric/50', isOn);
+      });
+
+      // ===================================================================
+      // 2. TERMINAL PRELOADER SEQUENCE
+      // ===================================================================
+      const preloader = document.getElementById('preloader');
+      const preloaderLogs = document.getElementById('preloader-logs');
+      const preloaderBar = document.getElementById('preloader-bar');
+      const preloaderPercent = document.getElementById('preloader-percent');
+      const skipPreloaderBtn = document.getElementById('skip-preloader');
+
+      const bootSteps = [
+        { text: '> booting fawaz_os v2.6...', pct: 28, color: 'text-zinc-300' },
+        { text: '> loading profile: Fawaz Siddiqui [ISC Class 12]...', pct: 56, color: 'text-zinc-300' },
+        { text: '> initializing three.js webgl engine & studio lights...', pct: 84, color: 'text-electric' },
+        { text: '> system status: ready.', pct: 100, color: 'text-emerald-400 font-semibold' }
+      ];
+
+      let preloaderFinished = false;
+      function finishPreloader() {
+        if (preloaderFinished) return;
+        preloaderFinished = true;
+        preloader.style.opacity = '0';
+        preloader.style.pointerEvents = 'none';
+        setTimeout(() => {
+          preloader.style.display = 'none';
+          triggerHeroEntrance();
+        }, 600);
+      }
+
+      if (prefersReducedMotion) {
+        finishPreloader();
+      } else {
+        let stepIdx = 0;
+        const bootTimer = setInterval(() => {
+          if (stepIdx < bootSteps.length) {
+            const step = bootSteps[stepIdx];
+            const line = document.createElement('div');
+            line.className = step.color;
+            line.textContent = step.text;
+            preloaderLogs.appendChild(line);
+            preloaderBar.style.width = step.pct + '%';
+            preloaderPercent.textContent = step.pct + '%';
+            stepIdx++;
+          } else {
+            clearInterval(bootTimer);
+            setTimeout(finishPreloader, 350);
+          }
+        }, 320);
+
+        skipPreloaderBtn.addEventListener('click', () => {
+          clearInterval(bootTimer);
+          finishPreloader();
+        });
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !preloaderFinished) {
+            clearInterval(bootTimer);
+            finishPreloader();
+          }
+        });
+      }
+
+      // ===================================================================
+      // 3. HERO TYPING ANIMATION & ENTRANCE
+      // ===================================================================
+      const typingTarget = document.getElementById('hero-typing-text');
+      const fullSubheading = 'Student. Technology Enthusiast. Future Innovator.';
+      let charIndex = 0;
+
+      function startTyping() {
+        if (!typingTarget) return;
+        if (prefersReducedMotion) {
+          typingTarget.textContent = fullSubheading;
+          return;
+        }
+        const typeInterval = setInterval(() => {
+          typingTarget.textContent = fullSubheading.slice(0, charIndex + 1);
+          charIndex++;
+          if (charIndex >= fullSubheading.length) {
+            clearInterval(typeInterval);
+          }
+        }, 42);
+      }
+
+      function triggerHeroEntrance() {
+        startTyping();
+        if (window.gsap && !prefersReducedMotion) {
+          gsap.fromTo(
+            '.hero-reveal',
+            { y: 28, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.85, stagger: 0.12, ease: 'power3.out' }
+          );
+        }
+      }
+
+      // ===================================================================
+      // 4. CUSTOM MAGNETIC GLOWING CURSOR & PARTICLE TRAIL (DESKTOP ONLY)
+      // ===================================================================
+      const cursorDot = document.getElementById('cursor-dot');
+      const cursorRing = document.getElementById('cursor-ring');
+
+      if (!isMobileOrTouch && !prefersReducedMotion && cursorDot && cursorRing) {
+        document.body.classList.add('custom-cursor-active');
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+        let lastParticleTime = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursorDot.style.left = mouseX + 'px';
+          cursorDot.style.top = mouseY + 'px';
+
+          const now = performance.now();
+          if (now - lastParticleTime > 45 && window.gsap) {
+            lastParticleTime = now;
+            const p = document.createElement('div');
+            p.className = 'cursor-particle';
+            p.style.left = mouseX + 'px';
+            p.style.top = mouseY + 'px';
+            document.body.appendChild(p);
+            gsap.to(p, {
+              x: (Math.random() - 0.5) * 24,
+              y: (Math.random() - 0.5) * 24,
+              opacity: 0,
+              scale: 0.2,
+              duration: 0.65,
+              ease: 'power2.out',
+              onComplete: () => p.remove()
+            });
+          }
+        });
+
+        function animateCursorRing() {
+          ringX += (mouseX - ringX) * 0.16;
+          ringY += (mouseY - ringY) * 0.16;
+          cursorRing.style.left = ringX + 'px';
+          cursorRing.style.top = ringY + 'px';
+          requestAnimationFrame(animateCursorRing);
+        }
+        animateCursorRing();
+
+        document.querySelectorAll('.magnetic-target, a, button').forEach((el) => {
+          el.addEventListener('mouseenter', () => {
+            cursorRing.classList.add('cursor-expanded');
+            SoundFX.hover();
+          });
+          el.addEventListener('mouseleave', () => {
+            cursorRing.classList.remove('cursor-expanded');
+            if (el.classList.contains('magnetic-target') && window.gsap) {
+              gsap.to(el, { x: 0, y: 0, duration: 0.35, ease: 'power2.out' });
+            }
+          });
+          if (el.classList.contains('magnetic-target') && window.gsap) {
+            el.addEventListener('mousemove', (e) => {
+              const rect = el.getBoundingClientRect();
+              const relX = e.clientX - rect.left - rect.width / 2;
+              const relY = e.clientY - rect.top - rect.height / 2;
+              const strength = el.classList.contains('contact-redirect-card') ? 0.08 : 0.22;
+              gsap.to(el, {
+                x: relX * strength,
+                y: relY * strength,
+                duration: 0.25,
+                ease: 'power2.out'
+              });
+            });
+          }
+        });
+      } else {
+        if (cursorDot) cursorDot.style.display = 'none';
+        if (cursorRing) cursorRing.style.display = 'none';
+      }
+
+      // ===================================================================
+      // 5. 3D CARD TILT MICRO-INTERACTIONS
+      // ===================================================================
+      function attachTiltEffect(cards) {
+        if (isMobileOrTouch || prefersReducedMotion) return;
+        cards.forEach((card) => {
+          card.classList.add('glass-card-hover');
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) translateZ(4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateZ(0px)';
+          });
+        });
+      }
+      attachTiltEffect(document.querySelectorAll('.tilt-card'));
+
+      // ===================================================================
+      // 6. THREE.JS SCENE A: HERO IMMERSIVE 3D COMPOSITION
+      // ===================================================================
+      function initHeroThreeScene() {
+        const container = document.getElementById('hero-canvas-container');
+        if (!container || !window.THREE) return;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(48, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.set(0, 0.3, 9.2);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileOrTouch ? 1.5 : 2));
+        container.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+
+        const blueLight = new THREE.PointLight(0x00D2FF, 2.6, 25);
+        blueLight.position.set(4, 3, 5);
+        scene.add(blueLight);
+
+        const violetLight = new THREE.PointLight(0x8B5CF6, 2.4, 25);
+        violetLight.position.set(-4.5, -2.5, 4);
+        scene.add(violetLight);
+
+        const rimLight = new THREE.DirectionalLight(0x3B82F6, 1.2);
+        rimLight.position.set(0, 6, -4);
+        scene.add(rimLight);
+
+        const heroGroup = new THREE.Group();
+        heroGroup.position.x = window.innerWidth >= 1024 ? 1.85 : 0;
+        scene.add(heroGroup);
+
+        const matteBlackMat = new THREE.MeshStandardMaterial({
+          color: 0x111116,
+          metalness: 0.72,
+          roughness: 0.28
+        });
+        const darkMetalMat = new THREE.MeshStandardMaterial({
+          color: 0x1A1B22,
+          metalness: 0.85,
+          roughness: 0.22
+        });
+        const cyanGlowMat = new THREE.MeshBasicMaterial({ color: 0x00D2FF });
+
+        function createCodeScreenTexture() {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 320;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#08090D';
+          ctx.fillRect(0, 0, 512, 320);
+
+          ctx.fillStyle = '#12131A';
+          ctx.fillRect(0, 0, 512, 28);
+          ctx.fillStyle = '#00D2FF';
+          ctx.font = 'bold 13px monospace';
+          ctx.fillText('fawaz_workspace.js — Three.js + AI Lab', 16, 19);
+
+          const lines = [
+            { color: '#8B5CF6', text: 'class FutureInnovator {' },
+            { color: '#E4E4E7', text: '  constructor() {' },
+            { color: '#00D2FF', text: '    this.name = "Fawaz Siddiqui";' },
+            { color: '#34D399', text: '    this.grade = "Class 12 ISC";' },
+            { color: '#FBBF24', text: '    this.passion = ["AI", "Web", "Physics"];' },
+            { color: '#E4E4E7', text: '  }' },
+            { color: '#00D2FF', text: '  buildTomorrow() { return true; }' },
+            { color: '#8B5CF6', text: '}' }
+          ];
+          ctx.font = '15px monospace';
+          lines.forEach((l, i) => {
+            ctx.fillStyle = l.color;
+            ctx.fillText(l.text, 22, 62 + i * 28);
+          });
+
+          ctx.strokeStyle = '#00D2FF';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let x = 20; x < 492; x += 8) {
+            const y = 285 + Math.sin(x * 0.05) * 12;
+            if (x === 20) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          return new THREE.CanvasTexture(canvas);
+        }
+
+        function createSymbolTexture(symbol, accent = '#00D2FF') {
+          const canvas = document.createElement('canvas');
+          canvas.width = 256;
+          canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#0D0E13';
+          ctx.fillRect(0, 0, 256, 256);
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 8;
+          ctx.strokeRect(12, 12, 232, 232);
+          ctx.fillStyle = accent;
+          ctx.font = 'bold 84px monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(symbol, 128, 134);
+          return new THREE.CanvasTexture(canvas);
+        }
+
+        const laptopGroup = new THREE.Group();
+        const baseMesh = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.12, 1.85), darkMetalMat);
+        laptopGroup.add(baseMesh);
+
+        const baseTrim = new THREE.Mesh(new THREE.BoxGeometry(2.74, 0.02, 1.89), cyanGlowMat);
+        baseTrim.position.y = -0.05;
+        laptopGroup.add(baseTrim);
+
+        const lidGroup = new THREE.Group();
+        lidGroup.position.set(0, 0.06, -0.88);
+        lidGroup.rotation.x = -0.24;
+
+        const lidBack = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.72, 0.08), matteBlackMat);
+        lidBack.position.set(0, 0.86, 0);
+        lidGroup.add(lidBack);
+
+        const screenPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.52, 1.54),
+          new THREE.MeshBasicMaterial({ map: createCodeScreenTexture() })
+        );
+        screenPlane.position.set(0, 0.86, 0.045);
+        lidGroup.add(screenPlane);
+
+        laptopGroup.add(lidGroup);
+        laptopGroup.position.set(0, -0.35, 0);
+        laptopGroup.rotation.set(0.18, -0.35, 0.04);
+        heroGroup.add(laptopGroup);
+
+        const floatingObjects = [];
+        const keyLabels = ['AI', 'JS', '</>', 'JAVA', '{ }', 'DEV'];
+        keyLabels.forEach((label, idx) => {
+          const keyGroup = new THREE.Group();
+          const keyBody = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.24, 0.56), matteBlackMat);
+          const keyTop = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.46, 0.46),
+            new THREE.MeshBasicMaterial({
+              map: createSymbolTexture(label, idx % 2 === 0 ? '#00D2FF' : '#8B5CF6')
+            })
+          );
+          keyTop.rotation.x = -Math.PI / 2;
+          keyTop.position.y = 0.125;
+          keyGroup.add(keyBody, keyTop);
+
+          const angle = (idx / keyLabels.length) * Math.PI * 2;
+          const radius = 2.45 + (idx % 2) * 0.45;
+          keyGroup.position.set(
+            Math.cos(angle) * radius,
+            Math.sin(angle) * 1.45 + 0.2,
+            Math.sin(angle * 1.5) * 1.1
+          );
+          keyGroup.rotation.set(0.5, angle * 0.4, 0.2);
+
+          heroGroup.add(keyGroup);
+          floatingObjects.push({
+            mesh: keyGroup,
+            basePos: keyGroup.position.clone(),
+            speed: 0.9 + idx * 0.15,
+            phase: idx * 1.1
+          });
+        });
+
+        const glassPanelGeo = new THREE.BoxGeometry(1.55, 0.95, 0.04);
+        const glassPanelMat = new THREE.MeshPhysicalMaterial({
+          color: 0x00D2FF,
+          transparent: true,
+          opacity: 0.16,
+          roughness: 0.15,
+          metalness: 0.1
+        });
+        const floatPanel = new THREE.Mesh(glassPanelGeo, glassPanelMat);
+        floatPanel.position.set(-2.1, 1.35, 0.7);
+        floatPanel.rotation.set(0.1, 0.35, -0.08);
+        heroGroup.add(floatPanel);
+        floatingObjects.push({ mesh: floatPanel, basePos: floatPanel.position.clone(), speed: 0.8, phase: 0.5 });
+
+        const wireIco = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.58, 0),
+          new THREE.MeshBasicMaterial({ color: 0x8B5CF6, wireframe: true })
+        );
+        wireIco.position.set(2.25, 1.45, -0.5);
+        heroGroup.add(wireIco);
+        floatingObjects.push({ mesh: wireIco, basePos: wireIco.position.clone(), speed: 1.1, phase: 2.1 });
+
+        const wireOct = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.45, 0),
+          new THREE.MeshBasicMaterial({ color: 0x00D2FF, wireframe: true })
+        );
+        wireOct.position.set(-2.2, -1.35, 0.8);
+        heroGroup.add(wireOct);
+        floatingObjects.push({ mesh: wireOct, basePos: wireOct.position.clone(), speed: 1.2, phase: 3.4 });
+
+        const particleCount = isMobileOrTouch ? 180 : 420;
+        const pPositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount * 3; i += 3) {
+          pPositions[i] = (Math.random() - 0.5) * 18;
+          pPositions[i + 1] = (Math.random() - 0.5) * 12;
+          pPositions[i + 2] = (Math.random() - 0.5) * 10 - 2;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        const pMat = new THREE.PointsMaterial({
+          color: 0x00D2FF,
+          size: 0.045,
+          transparent: true,
+          opacity: 0.65
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        let targetMouseX = 0;
+        let targetMouseY = 0;
+        let currentMouseX = 0;
+        let currentMouseY = 0;
+        let scrollYProgress = 0;
+        let scrollVelocity = 0;
+        let lastScrollY = window.scrollY;
+        const telemetryCoords = document.getElementById('telemetry-coords');
+
+        window.addEventListener('mousemove', (e) => {
+          targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
+          targetMouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+          if (telemetryCoords) {
+            telemetryCoords.textContent = `X: ${targetMouseX.toFixed(2)} | Y: ${targetMouseY.toFixed(2)}`;
+          }
+        });
+
+        window.addEventListener('scroll', () => {
+          const currentScroll = window.scrollY;
+          scrollVelocity = Math.min(Math.max((currentScroll - lastScrollY) * 0.0025, -0.25), 0.25);
+          lastScrollY = currentScroll;
+          scrollYProgress = Math.min(currentScroll / Math.max(window.innerHeight, 1), 1.5);
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          if (!container) return;
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+          heroGroup.position.x = window.innerWidth >= 1024 ? 1.85 : 0;
+        });
+
+        const clock = new THREE.Clock();
+        function animateHero() {
+          requestAnimationFrame(animateHero);
+          const elapsed = clock.getElapsedTime();
+
+          currentMouseX += (targetMouseX - currentMouseX) * 0.06;
+          currentMouseY += (targetMouseY - currentMouseY) * 0.06;
+          scrollVelocity *= 0.92;
+
+          heroGroup.rotation.y = currentMouseX * 0.35 + scrollYProgress * 0.55;
+          heroGroup.rotation.x = -currentMouseY * 0.22 + scrollVelocity * 0.6;
+          heroGroup.position.y = -scrollYProgress * 1.35 + Math.sin(elapsed * 0.8) * 0.08;
+
+          laptopGroup.rotation.y = -0.35 + Math.sin(elapsed * 0.6) * 0.12 + currentMouseX * 0.2;
+
+          floatingObjects.forEach((item) => {
+            if (!prefersReducedMotion) {
+              item.mesh.position.y = item.basePos.y + Math.sin(elapsed * item.speed + item.phase) * 0.16;
+              item.mesh.rotation.y += 0.006 * item.speed + Math.abs(scrollVelocity) * 0.08;
+              item.mesh.rotation.x += 0.003 * item.speed;
+            }
+          });
+
+          particles.rotation.y = elapsed * 0.03 + currentMouseX * 0.08;
+          particles.rotation.x = currentMouseY * 0.05;
+
+          renderer.render(scene, camera);
+        }
+        animateHero();
+      }
+      initHeroThreeScene();
+
+      // ===================================================================
+      // 7. THREE.JS SCENE B: ABOUT SECTION 3D ROTATING IDENTITY CUBE
+      // ===================================================================
+      function initAboutCubeScene() {
+        const container = document.getElementById('about-cube-container');
+        if (!container || !window.THREE) return;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 50);
+        camera.position.z = 4.2;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const light1 = new THREE.PointLight(0x00D2FF, 2.2, 15);
+        light1.position.set(3, 3, 4);
+        const light2 = new THREE.PointLight(0x8B5CF6, 2.2, 15);
+        light2.position.set(-3, -2, 3);
+        scene.add(light1, light2, new THREE.AmbientLight(0xffffff, 0.5));
+
+        const faceLabels = ['AI', 'WEB', 'JAVA', 'PHYSICS', 'ISC 12', 'CODE'];
+        const materials = faceLabels.map((text, idx) => {
+          const c = document.createElement('canvas');
+          c.width = 256;
+          c.height = 256;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#0D0E14';
+          ctx.fillRect(0, 0, 256, 256);
+          ctx.strokeStyle = idx % 2 === 0 ? '#00D2FF' : '#8B5CF6';
+          ctx.lineWidth = 8;
+          ctx.strokeRect(10, 10, 236, 236);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 42px monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, 128, 132);
+          return new THREE.MeshStandardMaterial({
+            map: new THREE.CanvasTexture(c),
+            metalness: 0.5,
+            roughness: 0.3
+          });
+        });
+
+        const cube = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.55, 1.55), materials);
+        scene.add(cube);
+
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(1.45, 0.02, 12, 64),
+          new THREE.MeshBasicMaterial({ color: 0x00D2FF })
+        );
+        ring.rotation.x = Math.PI / 3;
+        scene.add(ring);
+
+        let isHovered = false;
+        let pointerX = 0;
+        let pointerY = 0;
+        container.addEventListener('mouseenter', () => { isHovered = true; });
+        container.addEventListener('mouseleave', () => { isHovered = false; });
+        container.addEventListener('mousemove', (e) => {
+          const rect = container.getBoundingClientRect();
+          pointerX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointerY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        });
+
+        window.addEventListener('resize', () => {
+          if (!container) return;
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        function animateCube() {
+          requestAnimationFrame(animateCube);
+          if (isHovered) {
+            cube.rotation.y += (pointerX * 1.4 - cube.rotation.y) * 0.08;
+            cube.rotation.x += (-pointerY * 1.4 - cube.rotation.x) * 0.08;
+          } else if (!prefersReducedMotion) {
+            cube.rotation.y += 0.012;
+            cube.rotation.x += 0.007;
+          }
+          ring.rotation.z += 0.015;
+          renderer.render(scene, camera);
+        }
+        animateCube();
+      }
+      initAboutCubeScene();
+
+      // ===================================================================
+      // 8. THREE.JS SCENE C: MY DIGITAL WORKSPACE 3D DEVELOPER DESK LAB
+      // ===================================================================
+      function initWorkspaceThreeScene() {
+        const container = document.getElementById('workspace-canvas-container');
+        if (!container || !window.THREE) return;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(46, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.set(0, 2.5, 6.4);
+        camera.lookAt(0, 0.2, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+        const keyLight = new THREE.PointLight(0x00D2FF, 2.8, 22);
+        keyLight.position.set(4, 4, 4);
+        const fillLight = new THREE.PointLight(0x8B5CF6, 2.5, 22);
+        fillLight.position.set(-4, 3, 2);
+        scene.add(keyLight, fillLight);
+
+        const deskGroup = new THREE.Group();
+        scene.add(deskGroup);
+
+        const gridHelper = new THREE.GridHelper(10, 20, 0x00D2FF, 0x1E2230);
+        gridHelper.position.y = -0.9;
+        deskGroup.add(gridHelper);
+
+        const matteMetal = new THREE.MeshStandardMaterial({ color: 0x121318, metalness: 0.78, roughness: 0.25 });
+        const darkCarbon = new THREE.MeshStandardMaterial({ color: 0x1C1D26, metalness: 0.65, roughness: 0.35 });
+
+        const monitorStand = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.9, 0.22), matteMetal);
+        monitorStand.position.set(0, -0.35, -1.15);
+        const monitorBase = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.6), matteMetal);
+        monitorBase.position.set(0, -0.82, -1.05);
+
+        const monitorBezel = new THREE.Mesh(new THREE.BoxGeometry(3.3, 1.65, 0.1), matteMetal);
+        monitorBezel.position.set(0, 0.55, -1.1);
+
+        const monCanvas = document.createElement('canvas');
+        monCanvas.width = 512;
+        monCanvas.height = 256;
+        const mCtx = monCanvas.getContext('2d');
+        mCtx.fillStyle = '#07080D';
+        mCtx.fillRect(0, 0, 512, 256);
+        mCtx.strokeStyle = '#00D2FF';
+        mCtx.lineWidth = 3;
+        mCtx.strokeRect(6, 6, 500, 244);
+        mCtx.fillStyle = '#00D2FF';
+        mCtx.font = 'bold 16px monospace';
+        mCtx.fillText('// FAWAZ_IDE :: NEURAL_SANDBOX.JAVA', 22, 36);
+        mCtx.fillStyle = '#A78BFA';
+        mCtx.font = '14px monospace';
+        mCtx.fillText('public static void main(String[] args) {', 22, 72);
+        mCtx.fillStyle = '#E4E4E7';
+        mCtx.fillText('  System.out.println("Exploring AI & Web");', 22, 102);
+        mCtx.fillText('  PhysicsEngine.simulateQuantumState();', 22, 132);
+        mCtx.fillStyle = '#34D399';
+        mCtx.fillText('  // Status: Ready for Innovation', 22, 166);
+        mCtx.fillStyle = '#A78BFA';
+        mCtx.fillText('}', 22, 196);
+
+        const monitorScreen = new THREE.Mesh(
+          new THREE.PlaneGeometry(3.12, 1.48),
+          new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(monCanvas) })
+        );
+        monitorScreen.position.set(0, 0.55, -1.04);
+        deskGroup.add(monitorStand, monitorBase, monitorBezel, monitorScreen);
+
+        const kbGroup = new THREE.Group();
+        kbGroup.position.set(-0.35, -0.76, 0.45);
+        const kbFrame = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.12, 0.82), matteMetal);
+        kbGroup.add(kbFrame);
+
+        const keycaps = [];
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 9; col++) {
+            const cap = new THREE.Mesh(
+              new THREE.BoxGeometry(0.18, 0.08, 0.18),
+              (row + col) % 4 === 0
+                ? new THREE.MeshStandardMaterial({ color: 0x00D2FF, emissive: 0x005577 })
+                : darkCarbon
+            );
+            cap.position.set(-0.85 + col * 0.21, 0.1, -0.22 + row * 0.22);
+            kbGroup.add(cap);
+            keycaps.push({ mesh: cap, baseY: 0.1, offset: row * 0.6 + col * 0.4 });
+          }
+        }
+        deskGroup.add(kbGroup);
+
+        const chipGroup = new THREE.Group();
+        chipGroup.position.set(1.65, -0.35, 0.35);
+        const substrate = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 0.95), matteMetal);
+        const siliconDie = new THREE.Mesh(
+          new THREE.BoxGeometry(0.48, 0.1, 0.48),
+          new THREE.MeshStandardMaterial({ color: 0x8B5CF6, emissive: 0x3B1D7A, metalness: 0.9, roughness: 0.15 })
+        );
+        siliconDie.position.y = 0.06;
+        const chipRing = new THREE.Mesh(
+          new THREE.BoxGeometry(0.75, 0.09, 0.75),
+          new THREE.MeshBasicMaterial({ color: 0x00D2FF, wireframe: true })
+        );
+        chipRing.position.y = 0.05;
+        chipGroup.add(substrate, siliconDie, chipRing);
+        deskGroup.add(chipGroup);
+
+        const badgeData = [
+          { label: 'HTML', pos: [-2.1, 1.15, -0.2], color: '#00D2FF' },
+          { label: 'CSS', pos: [2.15, 1.25, -0.25], color: '#8B5CF6' },
+          { label: 'JAVA', pos: [-2.0, 0.15, 0.65], color: '#3B82F6' },
+          { label: 'JS', pos: [2.1, 0.35, 0.75], color: '#00D2FF' }
+        ];
+        const badges = badgeData.map((b, i) => {
+          const c = document.createElement('canvas');
+          c.width = 192;
+          c.height = 96;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#0B0C10';
+          ctx.fillRect(0, 0, 192, 96);
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = 6;
+          ctx.strokeRect(6, 6, 180, 84);
+          ctx.fillStyle = b.color;
+          ctx.font = 'bold 34px monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(b.label, 96, 50);
+
+          const mesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.72, 0.36, 0.05),
+            new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })
+          );
+          mesh.position.set(...b.pos);
+          deskGroup.add(mesh);
+          return { mesh, baseY: b.pos[1], phase: i * 1.4 };
+        });
+
+        const camPresets = {
+          overview: { pos: new THREE.Vector3(0, 2.5, 6.4), look: new THREE.Vector3(0, 0.2, 0), label: 'VIEW: OVERVIEW' },
+          terminal: { pos: new THREE.Vector3(0, 0.75, 2.45), look: new THREE.Vector3(0, 0.55, -1.05), label: 'VIEW: CODE TERMINAL' },
+          chip: { pos: new THREE.Vector3(2.35, 1.15, 2.25), look: new THREE.Vector3(1.65, -0.35, 0.35), label: 'VIEW: HARDWARE CHIP' },
+          keyboard: { pos: new THREE.Vector3(-0.35, 1.15, 2.35), look: new THREE.Vector3(-0.35, -0.75, 0.45), label: 'VIEW: MECHANICAL KEYBOARD' }
+        };
+
+        let targetCamPos = camPresets.overview.pos.clone();
+        let targetLookAt = camPresets.overview.look.clone();
+        const currentLookAt = camPresets.overview.look.clone();
+
+        const viewLabel = document.getElementById('ws-active-view-label');
+        document.querySelectorAll('.ws-cam-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            SoundFX.click();
+            document.querySelectorAll('.ws-cam-btn').forEach((b) => {
+              b.classList.remove('active', 'bg-electric', 'text-obsidian', 'font-bold', 'shadow-[0_0_20px_rgba(0,210,255,0.35)]');
+              b.classList.add('glass-panel', 'text-zinc-300');
+            });
+            btn.classList.add('active', 'bg-electric', 'text-obsidian', 'font-bold', 'shadow-[0_0_20px_rgba(0,210,255,0.35)]');
+            btn.classList.remove('glass-panel', 'text-zinc-300');
+
+            const preset = camPresets[btn.dataset.cam] || camPresets.overview;
+            targetCamPos = preset.pos.clone();
+            targetLookAt = preset.look.clone();
+            if (viewLabel) viewLabel.textContent = preset.label;
+          });
+        });
+
+        let wsMouseX = 0;
+        let wsMouseY = 0;
+        container.addEventListener('mousemove', (e) => {
+          const rect = container.getBoundingClientRect();
+          wsMouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          wsMouseY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        });
+
+        window.addEventListener('resize', () => {
+          if (!container) return;
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animateWorkspace() {
+          requestAnimationFrame(animateWorkspace);
+          const t = clock.getElapsedTime();
+
+          camera.position.lerp(targetCamPos, 0.06);
+          currentLookAt.lerp(targetLookAt, 0.06);
+          camera.lookAt(currentLookAt);
+
+          deskGroup.rotation.y = wsMouseX * 0.22 + Math.sin(t * 0.35) * 0.05;
+          deskGroup.rotation.x = -wsMouseY * 0.08;
+
+          if (!prefersReducedMotion) {
+            keycaps.forEach((k) => {
+              const wave = Math.sin(t * 4.5 + k.offset);
+              k.mesh.position.y = k.baseY + (wave > 0.75 ? -0.025 : 0);
+            });
+
+            chipGroup.position.y = -0.35 + Math.sin(t * 1.6) * 0.07;
+            chipGroup.rotation.y = t * 0.5;
+
+            badges.forEach((b) => {
+              b.mesh.position.y = b.baseY + Math.sin(t * 1.4 + b.phase) * 0.1;
+              b.mesh.rotation.y = Math.sin(t * 0.8 + b.phase) * 0.22;
+            });
+          }
+
+          renderer.render(scene, camera);
+        }
+        animateWorkspace();
+      }
+      initWorkspaceThreeScene();
+
+      // ===================================================================
+      // 9. INTERACTIVE COMMAND-LINE TERMINAL IN WORKSPACE SECTION
+      // ===================================================================
+      const terminalOutput = document.getElementById('terminal-output');
+      const terminalForm = document.getElementById('terminal-form');
+      const terminalInput = document.getElementById('terminal-input');
+
+      const terminalCommands = {
+        help: [
+          'Available Commands:',
+          '  about   -> View Fawaz Siddiqui academic & tech profile',
+          '  skills  -> List technologies & domains currently exploring',
+          '  goals   -> Display learning roadmap & future objectives',
+          '  clear   -> Clear terminal output buffer'
+        ],
+        about: [
+          'Name: Fawaz Siddiqui',
+          'Education: Class 12 ISC Student — St. Joseph Inter College, Thakurganj (CISCE)',
+          'Subjects: English, Physics, Chemistry, Biology, Computer, Physical Education',
+          'Mindset: Curious, self-driven learner passionate about AI, Web Dev & Physics.'
+        ],
+        skills: [
+          'Actively Exploring & Learning:',
+          '• Web & Programming: HTML, CSS, Java, JavaScript, Web Development',
+          '• AI & Science: Artificial Intelligence, Computer Science, Physics',
+          '• Foundations: Problem Solving, Digital Creativity, Computer Fundamentals, Typing'
+        ],
+        goals: [
+          'Mission Statement:',
+          '"Learning never stops. Every new skill, every challenge and every experience is an opportunity to become better than yesterday."',
+          'Next Milestones: Build full-stack web apps, deepen Java & AI skills.'
+        ]
+      };
+
+      function executeTerminalCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+
+        const echoLine = document.createElement('div');
+        echoLine.innerHTML = `<span class="text-electric font-bold">$</span> <span class="text-white">${cmd.replace(/</g, '&lt;')}</span>`;
+        terminalOutput.appendChild(echoLine);
+
+        if (cmd === 'clear') {
+          terminalOutput.innerHTML = '';
+          return;
+        }
+
+        const responseLines = terminalCommands[cmd] || [
+          `Command not recognized: "${cmd}". Type "help" to see valid commands.`
+        ];
+
+        responseLines.forEach((lineText) => {
+          const resLine = document.createElement('div');
+          resLine.className = cmd in terminalCommands ? 'text-zinc-300 pl-3' : 'text-amber-300 pl-3';
+          resLine.textContent = lineText;
+          terminalOutput.appendChild(resLine);
+        });
+
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      terminalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        SoundFX.click();
+        executeTerminalCommand(terminalInput.value);
+        terminalInput.value = '';
+      });
+
+      document.querySelectorAll('.term-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          SoundFX.click();
+          executeTerminalCommand(chip.dataset.cmd);
+        });
+      });
+
+      // ===================================================================
+      // 10. SKILLS SECTION – DYNAMIC CARDS & CATEGORY FILTERING
+      // ===================================================================
+      const skillsData = [
+        {
+          name: 'HTML',
+          category: 'web-prog',
+          tag: 'Actively Exploring',
+          icon: 'file-code-2',
+          accent: 'text-electric',
+          desc: 'Structuring accessible, semantic web pages and modern document architectures.'
+        },
+        {
+          name: 'CSS',
+          category: 'web-prog',
+          tag: 'Actively Exploring',
+          icon: 'palette',
+          accent: 'text-violet-300',
+          desc: 'Crafting responsive layouts, glassmorphism UI, smooth transitions, and dark-mode aesthetics.'
+        },
+        {
+          name: 'Java',
+          category: 'web-prog',
+          tag: 'ISC Core Subject',
+          icon: 'coffee',
+          accent: 'text-electric',
+          desc: 'Practicing object-oriented programming, data structures, and algorithmic logic in Class 12 ISC.'
+        },
+        {
+          name: 'JavaScript',
+          category: 'web-prog',
+          tag: 'Actively Exploring',
+          icon: 'braces',
+          accent: 'text-violet-300',
+          desc: 'Building interactive browser experiences, DOM logic, and dynamic visual animations.'
+        },
+        {
+          name: 'Web Development',
+          category: 'web-prog',
+          tag: 'Actively Exploring',
+          icon: 'globe',
+          accent: 'text-electric',
+          desc: 'Combining design and code to turn ideas into functional, responsive web applications.'
+        },
+        {
+          name: 'Artificial Intelligence',
+          category: 'ai-science',
+          tag: 'Actively Exploring',
+          icon: 'brain-circuit',
+          accent: 'text-violet-300',
+          desc: 'Exploring AI fundamentals, intelligent workflows, and how machine learning shapes future tools.'
+        },
+        {
+          name: 'Computer Science',
+          category: 'ai-science',
+          tag: 'ISC Core Subject',
+          icon: 'cpu',
+          accent: 'text-electric',
+          desc: 'Understanding computational thinking, Boolean logic, hardware architecture, and software systems.'
+        },
+        {
+          name: 'Physics',
+          category: 'ai-science',
+          tag: 'ISC Core Subject',
+          icon: 'atom',
+          accent: 'text-violet-300',
+          desc: 'Studying mechanics, electromagnetism, and the fundamental laws governing energy and motion.'
+        },
+        {
+          name: 'Problem Solving',
+          category: 'foundations',
+          tag: 'Core Foundation',
+          icon: 'puzzle',
+          accent: 'text-electric',
+          desc: 'Breaking down complex challenges into logical, step-by-step analytical solutions.'
+        },
+        {
+          name: 'Digital Creativity',
+          category: 'foundations',
+          tag: 'Core Foundation',
+          icon: 'sparkles',
+          accent: 'text-violet-300',
+          desc: 'Blending futuristic UI design, 3D visual storytelling, and interactive experimentation.'
+        },
+        {
+          name: 'Computer Fundamentals',
+          category: 'foundations',
+          tag: 'Core Foundation',
+          icon: 'monitor',
+          accent: 'text-electric',
+          desc: 'Strong grasp of operating systems, digital tools, file systems, and technical workflows.'
+        },
+        {
+          name: 'Typing',
+          category: 'foundations',
+          tag: 'Daily Practice',
+          icon: 'keyboard',
+          accent: 'text-violet-300',
+          desc: 'Consistently improving keyboard speed and accuracy for efficient coding and writing.'
+        }
+      ];
+
+      const skillsGrid = document.getElementById('skills-grid');
+
+      function renderSkills(filter = 'all') {
+        const filtered = filter === 'all' ? skillsData : skillsData.filter((s) => s.category === filter);
+        skillsGrid.innerHTML = filtered.map((skill) => `
+          <div class="tilt-card skill-card glass-panel rounded-2xl p-6 border border-white/10 flex flex-col justify-between gap-4 group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 group-hover:border-electric/45 flex items-center justify-center ${skill.accent} animate-float-slow">
+                  <i data-lucide="${skill.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] text-zinc-400 group-hover:text-electric transition-colors">
+                  ${skill.tag}
+                </span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white group-hover:text-electric transition-colors">
+                ${skill.name}
+              </h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
+                ${skill.desc}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[10px] text-zinc-500">
+              <span>STATUS: LEARNING</span>
+              <span class="text-electric opacity-70 group-hover:opacity-100">EXPLORE →</span>
+            </div>
+          </div>
+        `).join('');
+
+        if (window.lucide) lucide.createIcons();
+        attachTiltEffect(skillsGrid.querySelectorAll('.tilt-card'));
+      }
+      renderSkills('all');
+
+      document.querySelectorAll('.skill-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          document.querySelectorAll('.skill-filter-btn').forEach((b) => {
+            b.classList.remove('active', 'bg-electric', 'text-obsidian', 'font-bold');
+            b.classList.add('glass-panel', 'text-zinc-300');
+          });
+          btn.classList.add('active', 'bg-electric', 'text-obsidian', 'font-bold');
+          btn.classList.remove('glass-panel', 'text-zinc-300');
+          renderSkills(btn.dataset.filter);
+        });
+      });
+
+      // ===================================================================
+      // 11. UNIVERSAL MODAL (Project Blueprints & Contact Placeholder Edit)
+      // ===================================================================
+      const modal = document.getElementById('universal-modal');
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalTag = document.getElementById('modal-tag');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modalFooter = document.getElementById('modal-footer');
+
+      function openModal({ tag, title, bodyHTML, footerHTML }) {
+        modalTag.textContent = tag;
+        modalTitle.textContent = title;
+        modalBody.innerHTML = bodyHTML;
+        modalFooter.innerHTML = footerHTML;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', closeModal);
+
+      const slotDetails = {
+        '01': {
+          title: 'Project Slot 01 — Upcoming Web Dev Build',
+          stack: 'HTML5 • CSS3 • JavaScript',
+          notes: 'This card is intentionally marked as an upcoming build slot. Once you complete your first responsive web project, simply replace the title, description, and add your real GitHub repository URL and live deployment link.'
+        },
+        '02': {
+          title: 'Project Slot 02 — Java Logic & Problem Solving Lab',
+          stack: 'Java • OOP • ISC Algorithms',
+          notes: 'Prepared for your Class 12 ISC Java programs, number-theory solvers, array/string algorithms, and console-based utilities. Add your GitHub repo link here when published.'
+        },
+        '03': {
+          title: 'Project Slot 03 — AI & Interactive Experiments',
+          stack: 'AI Fundamentals • Physics • Creative Coding',
+          notes: 'Prepared for future Artificial Intelligence experiments, interactive physics visualizations, or creative web prototypes.'
+        }
+      };
+
+      document.querySelectorAll('.inspect-project-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          const info = slotDetails[btn.dataset.projectSlot];
+          openModal({
+            tag: `PROJECT SLOT ${btn.dataset.projectSlot} // TEMPLATE`,
+            title: info.title,
+            bodyHTML: `
+              <p class="font-mono text-xs text-electric">Recommended Stack: ${info.stack}</p>
+              <p>${info.notes}</p>
+              <div class="p-3.5 rounded-xl bg-obsidian/90 border border-white/10 font-mono text-xs text-zinc-400">
+                Status: <span class="text-amber-300">Placeholder — No fake links or invented projects included.</span>
+              </div>
+            `,
+            footerHTML: `
+              <button type="button" id="modal-ok-btn" class="px-5 py-2.5 rounded-xl bg-electric text-obsidian font-display font-bold text-xs">
+                Got It
+              </button>
+            `
+          });
+          document.getElementById('modal-ok-btn').addEventListener('click', closeModal);
+        });
+      });
+
+      document.getElementById('open-template-guide').addEventListener('click', () => {
+        SoundFX.click();
+        openModal({
+          tag: 'PORTFOLIO CUSTOMIZATION GUIDE',
+          title: 'How to Add Your Real Projects Later',
+          bodyHTML: `
+            <p>Your portfolio is designed with clean, modular project slots so you can showcase real work as you build it:</p>
+            <ol class="list-decimal list-inside space-y-2 text-zinc-300">
+              <li>Locate the <code class="text-electric font-mono">#projects</code> section in <code class="text-electric font-mono">index.html</code>.</li>
+              <li>Update the project title, description, and technology tags.</li>
+              <li>Replace the placeholder badge with your real <strong>GitHub Repository</strong> and <strong>Live Demo</strong> anchor links.</li>
+            </ol>
+          `,
+          footerHTML: `
+            <button type="button" id="modal-close-guide" class="px-5 py-2.5 rounded-xl bg-electric text-obsidian font-display font-bold text-xs">
+              Close Guide
+            </button>
+          `
+        });
+        document.getElementById('modal-close-guide').addEventListener('click', closeModal);
+      });
+
+      // ===================================================================
+      // 12. CONTACT COPY, INLINE PLACEHOLDER EDIT & FORM SUBMISSION
+      // ===================================================================
+      const toastPill = document.getElementById('toast-pill');
+      const toastText = document.getElementById('toast-text');
+      let toastTimeout = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastPill.classList.remove('hidden');
+        toastPill.classList.add('flex');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastPill.classList.add('hidden');
+          toastPill.classList.remove('flex');
+        }, 2600);
+      }
+
+      document.querySelectorAll('.contact-redirect-card').forEach((card) => {
+        const triggerRedirect = () => {
+          const href = card.dataset.href;
+          if (!href) return;
+          SoundFX.click();
+          if (card.dataset.external === 'true') {
+            window.open(href, '_blank', 'noopener,noreferrer');
+          } else {
+            window.location.href = href;
+          }
+        };
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.copy-contact-btn') || e.target.closest('.card-action-link')) {
+            return;
+          }
+          triggerRedirect();
+        });
+
+        card.addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
+            e.preventDefault();
+            triggerRedirect();
+          }
+        });
+      });
+
+      document.querySelectorAll('.card-action-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.stopPropagation();
+          SoundFX.click();
+        });
+      });
+
+      document.querySelectorAll('.copy-contact-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          SoundFX.click();
+          const text = (btn.dataset.copyValue || '').trim();
+          const label = btn.dataset.copyLabel || 'Contact';
+          if (!text) return;
+
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast(`Copied ${label}: ${text}`);
+          } catch (err) {
+            showToast(`Selected ${label}: ${text}`);
+          }
+          document.body.removeChild(tempInput);
+        });
+      });
+
+      document.querySelectorAll('.edit-contact-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          const label = btn.dataset.editContact;
+          const targetEl = document.getElementById(btn.dataset.targetId);
+          if (!targetEl) return;
+
+          openModal({
+            tag: `CUSTOMIZE ${label.toUpperCase()} HANDLE`,
+            title: `Update ${label} Placeholder`,
+            bodyHTML: `
+              <p class="text-xs text-zinc-400">Preview your real ${label} contact detail right inside this session:</p>
+              <input id="edit-handle-input" type="text" value="${targetEl.textContent.trim()}" class="w-full mt-2 px-4 py-3 rounded-xl bg-obsidian border border-electric/40 font-mono text-xs text-white focus:outline-none" />
+            `,
+            footerHTML: `
+              <button type="button" id="cancel-edit-btn" class="px-4 py-2 rounded-xl bg-white/5 text-zinc-300 font-mono text-xs">Cancel</button>
+              <button type="button" id="save-edit-btn" class="px-5 py-2 rounded-xl bg-electric text-obsidian font-display font-bold text-xs">Update Preview</button>
+            `
+          });
+
+          document.getElementById('cancel-edit-btn').addEventListener('click', closeModal);
+          document.getElementById('save-edit-btn').addEventListener('click', () => {
+            const val = document.getElementById('edit-handle-input').value.trim();
+            if (val) {
+              targetEl.textContent = val;
+              showToast(`${label} updated in preview!`);
+            }
+            closeModal();
+          });
+        });
+      });
+
+      const contactForm = document.getElementById('contact-message-form');
+      const contactConfirmation = document.getElementById('contact-confirmation');
+      const confirmationDetail = document.getElementById('confirmation-detail');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        SoundFX.click();
+        const name = document.getElementById('sender-name').value.trim();
+        const email = document.getElementById('sender-email').value.trim();
+        const message = document.getElementById('sender-message').value.trim();
+        const recipientEmail = document.getElementById('contact-val-email').textContent.trim();
+
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+        window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+
+        confirmationDetail.textContent = `Thank you, ${name} (${email}). Opening your email client to send this message to ${recipientEmail}.`;
+        contactConfirmation.classList.remove('hidden');
+        contactForm.reset();
+        showToast(`Ready to send to ${recipientEmail}`);
+      });
+
+      // ===================================================================
+      // 13. NAVIGATION, MOBILE DRAWER & GSAP SCROLLTRIGGER CHOREOGRAPHY
+      // ===================================================================
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const closeMobileDrawerBtn = document.getElementById('close-mobile-drawer');
+      const mobileDrawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+
+      function toggleMobileDrawer(open) {
+        mobileDrawer.classList.toggle('hidden', !open);
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileDrawer(true));
+      closeMobileDrawerBtn.addEventListener('click', () => toggleMobileDrawer(false));
+      mobileDrawerBackdrop.addEventListener('click', () => toggleMobileDrawer(false));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileDrawer(false));
+      });
+
+      const scrollProgressBar = document.getElementById('scroll-progress-bar');
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        scrollProgressBar.style.width = `${progress}%`;
+
+        let currentId = 'home';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 180;
+          if (scrollTop >= top) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.dataset.section === currentId);
+        });
+      }, { passive: true });
+
+      if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray('.scroll-reveal').forEach((elem) => {
+          gsap.fromTo(
+            elem,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: elem,
+                start: 'top 86%',
+                once: true
+              }
+            }
+          );
+        });
+
+        const timelineLine = document.getElementById('timeline-progress-line');
+        if (timelineLine) {
+          gsap.to(timelineLine, {
+            height: '100%',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#journey',
+              start: 'top 60%',
+              end: 'bottom 75%',
+              scrub: 0.5
+            }
+          });
+        }
+
+        gsap.utils.toArray('.timeline-stage').forEach((stage) => {
+          gsap.fromTo(
+            stage,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: stage,
+                start: 'top 84%',
+                once: true
+              }
+            }
+          );
+        });
+      }
+
+      // ===================================================================
+      // 14. SCROLL-SCRUBBED SOLAR SYSTEM VIDEO + 3D COSMOS ENGINE
+      // ===================================================================
+      function initScrollScrubbedSolarVideo() {
+        const backdrop = document.getElementById('cosmic-video-backdrop');
+        const tiltWrapper = document.getElementById('solar-video-tilt-wrapper');
+        const video = document.getElementById('solar-scroll-video');
+        const fallbackCanvas = document.getElementById('solar-fallback-canvas');
+        const localPicker = document.getElementById('local-solar-video-picker');
+        const triggerPickerBtn = document.getElementById('trigger-local-video-btn');
+        const sourceLabel = document.getElementById('solar-source-label');
+        const solarStage = document.getElementById('solar-scroll-stage');
+        const heroSection = document.getElementById('home');
+
+        const hudTop = document.getElementById('solar-hud-top');
+        const hudCenter = document.getElementById('solar-hud-center');
+        const hudBottom = document.getElementById('solar-hud-bottom');
+        const hudTime = document.getElementById('solar-hud-time');
+        const hudDepth = document.getElementById('solar-hud-depth');
+        const hudBar = document.getElementById('solar-hud-bar');
+
+        if (!backdrop || !video || !fallbackCanvas || !solarStage || !heroSection) return;
+
+        let videoDuration = 10.041;
+        let videoReady = false;
+        let targetVideoTime = 0;
+        let currentVideoTime = 0;
+
+        let targetBackdropOpacity = 0;
+        let currentBackdropOpacity = 0;
+        let targetScale = 1.03;
+        let currentScale = 1.03;
+
+        let pointerNormX = 0;
+        let pointerNormY = 0;
+        let smoothTiltX = 0;
+        let smoothTiltY = 0;
+
+        function switchToVideoMode(labelText = 'MP4 VIDEO SYNCED') {
+          videoReady = true;
+          video.classList.remove('hidden');
+          fallbackCanvas.classList.add('hidden');
+          if (sourceLabel) sourceLabel.textContent = labelText;
+          try {
+            video.currentTime = Math.max(currentVideoTime, 0.02);
+          } catch (e) {}
+        }
+
+        video.addEventListener('loadedmetadata', () => {
+          if (video.duration && isFinite(video.duration)) {
+            videoDuration = video.duration;
+          }
+          switchToVideoMode('MP4 VIDEO SYNCED');
+        });
+
+        video.addEventListener('loadeddata', () => {
+          if (video.readyState >= 2) {
+            switchToVideoMode('MP4 VIDEO SYNCED');
+          }
+        });
+
+        if (triggerPickerBtn && localPicker) {
+          triggerPickerBtn.addEventListener('click', () => {
+            SoundFX.click();
+            localPicker.click();
+          });
+          localPicker.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const blobUrl = URL.createObjectURL(file);
+            video.src = blobUrl;
+            video.load();
+            switchToVideoMode('LOCAL MP4 LOADED');
+            showToast(`Loaded "${file.name}" into scroll scrubber`);
+          });
+        }
+
+        const stars = Array.from({ length: isMobileOrTouch ? 240 : 480 }, (_, i) => ({
+          nx: ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1,
+          ny: ((Math.sin(i * 78.233) * 29413.123) % 1 + 1) % 1,
+          size: 0.4 + (i % 5) * 0.35,
+          depth: 0.25 + (i % 7) * 0.14,
+          twinklePhase: i * 0.7,
+          tint: i % 9 === 0 ? '#93C5FD' : i % 13 === 0 ? '#DDD6FE' : '#FFFFFF'
+        }));
+
+        const asteroids = Array.from({ length: isMobileOrTouch ? 75 : 150 }, (_, i) => ({
+          angle: (i / (isMobileOrTouch ? 75 : 150)) * Math.PI * 2 + (i % 5) * 0.08,
+          radiusOffset: ((i % 9) - 4) * 3.2,
+          size: 0.8 + (i % 3) * 0.65
+        }));
+
+        function resizeCosmosCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, isMobileOrTouch ? 1.5 : 2);
+          fallbackCanvas.width = Math.floor(window.innerWidth * dpr);
+          fallbackCanvas.height = Math.floor(window.innerHeight * dpr);
+        }
+        resizeCosmosCanvas();
+
+        function renderSolarSystemFrame(progress, elapsedSec) {
+          const ctx = fallbackCanvas.getContext('2d');
+          if (!ctx) return;
+          const w = fallbackCanvas.width;
+          const h = fallbackCanvas.height;
+          const minDim = Math.min(w, h);
+          const cx = w * 0.5;
+          const cy = h * 0.47;
+
+          const easeZoom = 1 + Math.pow(progress, 1.35) * 2.35;
+
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = '#040509';
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(-0.62 + progress * 0.08);
+          const mwScale = 1 + progress * 0.45;
+          const mwGrad = ctx.createRadialGradient(0, 0, minDim * 0.02, 0, 0, Math.max(w, h) * 0.72 * mwScale);
+          mwGrad.addColorStop(0, 'rgba(255, 224, 150, 0.24)');
+          mwGrad.addColorStop(0.24, 'rgba(139, 92, 246, 0.16)');
+          mwGrad.addColorStop(0.55, 'rgba(0, 210, 255, 0.09)');
+          mwGrad.addColorStop(1, 'rgba(4, 5, 9, 0)');
+          ctx.fillStyle = mwGrad;
+          ctx.scale(1.8, 0.42);
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.max(w, h) * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          stars.forEach((s) => {
+            const parallaxZoom = 1 + (easeZoom - 1) * s.depth * 0.45;
+            const sx = cx + (s.nx - 0.5) * w * parallaxZoom;
+            const sy = cy + (s.ny - 0.5) * h * parallaxZoom;
+            if (sx < -10 || sx > w + 10 || sy < -10 || sy > h + 10) return;
+            const alpha = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(elapsedSec * 1.8 + s.twinklePhase));
+            ctx.fillStyle = s.tint;
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.arc(sx, sy, s.size * (0.85 + s.depth * 0.4), 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+
+          const sunRadius = minDim * (0.042 + progress * 0.045) * Math.pow(easeZoom, 0.55);
+          const outerCorona = ctx.createRadialGradient(cx, cy, sunRadius * 0.2, cx, cy, sunRadius * 5.2);
+          outerCorona.addColorStop(0, 'rgba(255, 252, 232, 0.98)');
+          outerCorona.addColorStop(0.16, 'rgba(253, 224, 71, 0.85)');
+          outerCorona.addColorStop(0.36, 'rgba(245, 158, 11, 0.38)');
+          outerCorona.addColorStop(0.68, 'rgba(234, 88, 12, 0.11)');
+          outerCorona.addColorStop(1, 'rgba(4, 5, 9, 0)');
+          ctx.fillStyle = outerCorona;
+          ctx.beginPath();
+          ctx.arc(cx, cy, sunRadius * 5.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          const coreGrad = ctx.createRadialGradient(
+            cx - sunRadius * 0.2,
+            cy - sunRadius * 0.2,
+            sunRadius * 0.05,
+            cx,
+            cy,
+            sunRadius
+          );
+          coreGrad.addColorStop(0, '#FFFFFF');
+          coreGrad.addColorStop(0.55, '#FEF08A');
+          coreGrad.addColorStop(1, '#F59E0B');
+          ctx.fillStyle = coreGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, sunRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          const tiltAngle = -0.22;
+          const baseOrbitUnit = minDim * 0.052 * easeZoom;
+
+          const planets = [
+            { name: 'Mercury', dist: 1.55, angle: 0.7 + progress * 2.1, r: 3.2, c1: '#D4D4D8', c2: '#52525B' },
+            { name: 'Venus', dist: 2.25, angle: 2.4 + progress * 1.6, r: 5.2, c1: '#FDE68A', c2: '#B45309' },
+            { name: 'Earth', dist: 3.15, angle: 1.52 + progress * 0.28, r: 9.8, c1: '#38BDF8', c2: '#1D4ED8', isEarth: true },
+            { name: 'Mars', dist: 4.05, angle: 0.32 + progress * 0.65, r: 5.4, c1: '#FB7185', c2: '#991B1B' },
+            { name: 'Jupiter', dist: 5.55, angle: -2.25 + progress * 0.42, r: 17.5, c1: '#FDE68A', c2: '#92400E', isJupiter: true },
+            { name: 'Saturn', dist: 7.05, angle: -1.78 + progress * 0.34, r: 14.2, c1: '#FEF3C7', c2: '#A16207', isSaturn: true },
+            { name: 'Uranus', dist: 8.45, angle: -2.65 + progress * 0.25, r: 8.6, c1: '#A5F3FC', c2: '#0E7490' },
+            { name: 'Neptune', dist: 9.75, angle: 2.75 + progress * 0.2, r: 8.4, c1: '#60A5FA', c2: '#1E3A8A' }
+          ];
+
+          planets.forEach((p) => {
+            const rx = p.dist * baseOrbitUnit * 1.48;
+            const ry = p.dist * baseOrbitUnit * 0.56;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(tiltAngle);
+            ctx.strokeStyle = p.isEarth
+              ? 'rgba(0, 210, 255, 0.28)'
+              : 'rgba(255, 255, 255, 0.12)';
+            ctx.lineWidth = p.isEarth ? 1.4 : 1;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(tiltAngle);
+          asteroids.forEach((ast) => {
+            const aAngle = ast.angle + progress * 0.45;
+            const rx = (4.78 * baseOrbitUnit + ast.radiusOffset) * 1.48;
+            const ry = (4.78 * baseOrbitUnit + ast.radiusOffset) * 0.56;
+            const ax = Math.cos(aAngle) * rx;
+            const ay = Math.sin(aAngle) * ry;
+            ctx.fillStyle = 'rgba(212, 212, 216, 0.38)';
+            ctx.beginPath();
+            ctx.arc(ax, ay, ast.size * Math.min(easeZoom * 0.65, 1.8), 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+
+          const computedPlanets = planets.map((p) => {
+            const rx = p.dist * baseOrbitUnit * 1.48;
+            const ry = p.dist * baseOrbitUnit * 0.56;
+            const localX = Math.cos(p.angle) * rx;
+            const localY = Math.sin(p.angle) * ry;
+            const worldX = cx + localX * Math.cos(tiltAngle) - localY * Math.sin(tiltAngle);
+            const worldY = cy + localX * Math.sin(tiltAngle) + localY * Math.cos(tiltAngle);
+            const depthFactor = 0.82 + 0.35 * ((Math.sin(p.angle) + 1) * 0.5);
+            const screenR = p.r * Math.pow(easeZoom, 0.72) * depthFactor * (minDim / 780);
+            return { ...p, worldX, worldY, screenR, zOrder: Math.sin(p.angle) };
+          }).sort((a, b) => a.zOrder - b.zOrder);
+
+          computedPlanets.forEach((p) => {
+            if (p.worldX < -150 || p.worldX > w + 150 || p.worldY < -150 || p.worldY > h + 150) return;
+            const r = Math.max(p.screenR, 2.2);
+
+            const dx = cx - p.worldX;
+            const dy = cy - p.worldY;
+            const distToSun = Math.hypot(dx, dy) || 1;
+            const lx = p.worldX + (dx / distToSun) * r * 0.42;
+            const ly = p.worldY + (dy / distToSun) * r * 0.42;
+
+            if (p.isSaturn) {
+              ctx.save();
+              ctx.translate(p.worldX, p.worldY);
+              ctx.rotate(-0.34);
+              ctx.strokeStyle = 'rgba(253, 230, 138, 0.52)';
+              ctx.lineWidth = Math.max(r * 0.34, 2);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, r * 2.25, r * 0.68, 0, Math.PI, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            const sphereGrad = ctx.createRadialGradient(lx, ly, r * 0.08, p.worldX, p.worldY, r);
+            sphereGrad.addColorStop(0, p.c1);
+            sphereGrad.addColorStop(0.65, p.c2);
+            sphereGrad.addColorStop(1, '#040509');
+            ctx.fillStyle = sphereGrad;
+            ctx.beginPath();
+            ctx.arc(p.worldX, p.worldY, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (p.isEarth) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(p.worldX, p.worldY, r, 0, Math.PI * 2);
+              ctx.clip();
+
+              ctx.fillStyle = 'rgba(52, 211, 153, 0.45)';
+              ctx.beginPath();
+              ctx.ellipse(lx - r * 0.1, ly - r * 0.15, r * 0.42, r * 0.25, 0.4, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+              ctx.beginPath();
+              ctx.ellipse(lx + r * 0.12, ly + r * 0.18, r * 0.48, r * 0.14, -0.2, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+
+              ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+              ctx.lineWidth = Math.max(r * 0.09, 1.2);
+              ctx.beginPath();
+              ctx.arc(p.worldX, p.worldY, r * 1.03, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            if (p.isJupiter) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(p.worldX, p.worldY, r, 0, Math.PI * 2);
+              ctx.clip();
+              ctx.fillStyle = 'rgba(180, 83, 9, 0.42)';
+              ctx.fillRect(p.worldX - r, p.worldY - r * 0.38, r * 2, r * 0.18);
+              ctx.fillRect(p.worldX - r, p.worldY + r * 0.12, r * 2, r * 0.22);
+              ctx.restore();
+            }
+
+            if (p.isSaturn) {
+              ctx.save();
+              ctx.translate(p.worldX, p.worldY);
+              ctx.rotate(-0.34);
+              ctx.strokeStyle = 'rgba(254, 243, 199, 0.78)';
+              ctx.lineWidth = Math.max(r * 0.34, 2);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, r * 2.25, r * 0.68, 0, 0, Math.PI);
+              ctx.stroke();
+
+              ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+              ctx.lineWidth = Math.max(r * 0.12, 1);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, r * 1.75, r * 0.52, 0, 0, Math.PI);
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+        }
+
+        window.addEventListener('mousemove', (e) => {
+          pointerNormX = (e.clientX / window.innerWidth) * 2 - 1;
+          pointerNormY = (e.clientY / window.innerHeight) * 2 - 1;
+        }, { passive: true });
+
+        window.addEventListener('resize', resizeCosmosCanvas);
+
+        function updateScrollTargets() {
+          const scrollY = window.scrollY;
+          const heroHeight = heroSection.offsetHeight;
+          const stageTop = solarStage.offsetTop;
+          const stageHeight = solarStage.offsetHeight;
+          const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+
+          const fadeInStart = Math.min(110, heroHeight * 0.16);
+          const fadeInEnd = heroHeight * 0.68;
+
+          if (scrollY <= fadeInStart) {
+            targetBackdropOpacity = 0;
+          } else if (scrollY < fadeInEnd) {
+            const t = (scrollY - fadeInStart) / Math.max(fadeInEnd - fadeInStart, 1);
+            targetBackdropOpacity = t * 0.94;
+          } else if (scrollY <= stageTop + stageHeight * 0.85) {
+            targetBackdropOpacity = 0.94;
+          } else {
+            targetBackdropOpacity = 0.58;
+          }
+
+          const scrubStart = fadeInStart;
+          const scrubSpan = Math.max(maxScroll - scrubStart, 1);
+          const scrubProgress = Math.min(Math.max((scrollY - scrubStart) / scrubSpan, 0), 1);
+
+          targetVideoTime = scrubProgress * Math.max(videoDuration - 0.05, 0.1);
+          targetScale = 1.02 + scrubProgress * 0.08;
+
+          const stageProgress = Math.min(
+            Math.max((scrollY - (stageTop - window.innerHeight * 0.45)) / Math.max(stageHeight * 0.9, 1), 0),
+            1
+          );
+          const hudAlpha = scrollY > fadeInStart && scrollY < stageTop + stageHeight * 0.95
+            ? Math.sin(Math.min(stageProgress, 1) * Math.PI)
+            : 0;
+
+          if (hudTop) hudTop.style.opacity = String(Math.min(hudAlpha * 1.45, 1));
+          if (hudBottom) hudBottom.style.opacity = String(Math.min(hudAlpha * 1.45, 1));
+          if (hudCenter) {
+            hudCenter.style.opacity = String(Math.min(hudAlpha * 1.5, 1));
+            hudCenter.style.transform = `translateY(${(1 - hudAlpha) * 18}px)`;
+          }
+          if (hudTime) {
+            const secStr = targetVideoTime < 10 ? `0${targetVideoTime.toFixed(1)}s` : `${targetVideoTime.toFixed(1)}s`;
+            hudTime.textContent = `00:${secStr}`;
+          }
+          if (hudDepth) {
+            hudDepth.textContent = `${Math.round(scrubProgress * 100)}%`;
+          }
+          if (hudBar) {
+            hudBar.style.width = `${Math.round(scrubProgress * 100)}%`;
+          }
+        }
+
+        window.addEventListener('scroll', updateScrollTargets, { passive: true });
+        updateScrollTargets();
+
+        const cosmosClock = new THREE.Clock();
+
+        function animateCosmicLayer() {
+          requestAnimationFrame(animateCosmicLayer);
+          const elapsed = cosmosClock.getElapsedTime();
+
+          currentBackdropOpacity += (targetBackdropOpacity - currentBackdropOpacity) * 0.12;
+          currentScale += (targetScale - currentScale) * 0.08;
+          currentVideoTime += (targetVideoTime - currentVideoTime) * 0.14;
+
+          backdrop.style.opacity = currentBackdropOpacity.toFixed(3);
+
+          if (!isMobileOrTouch && !prefersReducedMotion) {
+            smoothTiltX += (pointerNormX * 3.2 - smoothTiltX) * 0.07;
+            smoothTiltY += (-pointerNormY * 2.4 - smoothTiltY) * 0.07;
+          }
+          if (tiltWrapper) {
+            tiltWrapper.style.transform = `scale(${currentScale.toFixed(4)}) rotateY(${smoothTiltX.toFixed(2)}deg) rotateX(${smoothTiltY.toFixed(2)}deg)`;
+          }
+
+          if (currentBackdropOpacity > 0.005) {
+            if (videoReady && video.readyState >= 2) {
+              if (!video.seeking && Math.abs(video.currentTime - currentVideoTime) > 0.025) {
+                try {
+                  video.currentTime = currentVideoTime;
+                } catch (e) {}
+              }
+            } else {
+              const normProgress = Math.min(Math.max(currentVideoTime / Math.max(videoDuration, 1), 0), 1);
+              renderSolarSystemFrame(normProgress, elapsed);
+            }
+          }
+        }
+        animateCosmicLayer();
+      }
+      initScrollScrubbedSolarVideo();
+    });
+  </script>
+</body>
+</html>
